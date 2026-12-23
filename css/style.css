@@ -231,7 +231,7 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .film-path { border-top:1px solid var(--line); padding-top:1rem; margin-top:.6rem; font-size:1rem }
 .film-path button:last-child { color:var(--gold) }
 #moon-film { width:54%; align-self:center; z-index:1; font-size:1rem }
-#moon-film summary { cursor:pointer; color:var(--gold) }
+#moon-film summary { cursor:pointer; color:var(--rust) }
 @media (max-width:760px) {
   .cinema { padding:2rem 0 }
   .cinema header { margin-bottom:1.4rem; gap:.75rem }
@@ -255,21 +255,28 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 
 
 /* Education exhibition */
-.school { isolation: isolate; border-top: 1px solid var(--on-dark-line); color: var(--paper); background: var(--green); min-height: 44.625rem; position: relative }
+.school { border-bottom: 1px solid var(--line); background: var(--paper); min-height: 44.625rem; position: relative }
 .school figure { position: absolute; left: max(0px, 50% - 45rem); width: 39.1875rem; top: 0 }
-.school figure img { filter: grayscale(1) brightness(.71) contrast(1.51); mix-blend-mode: screen; height: 44.625rem; mask-image: linear-gradient(black 85%,transparent 99%) }
-.school figcaption { position: absolute; bottom: 1.5rem; width: 100%; color: var(--paper) }
+.school figure img {
+  height: 44.625rem;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  clip-path: ellipse(42% 43% at 52% 49%);
+  mask-image: linear-gradient(black 54%,transparent 90%);
+}
+.school figcaption { position: absolute; bottom: 1.5rem; width: 100%; color: var(--muted) }
 .school blockquote { position: absolute; width: 28.375rem; bottom: 7.125rem; left: 7.5rem; transform: rotate(-6deg); color: var(--green); background: linear-gradient(to left, transparent 2.375rem,#d99783 2.4375rem,transparent 2.5rem), repeating-linear-gradient(var(--paper) 0 2.3125rem,#d1d7dc 2.375rem); box-shadow: 0 0.625rem 1.5625rem #0003; padding: 1.125rem 4.0625rem 1rem 1.25rem; font-size: 2.25rem; font-weight: 700; line-height: 1.28 }
 .school blockquote small { display: block; color: var(--rust); margin-bottom: 0.625rem }
 .school u, .case-photo u { text-decoration-color: var(--rust); text-underline-offset: .3em }
 .school article { width: 42%; padding-top: 4.75rem }
-.school header { border-bottom: 1px solid var(--on-dark-line); padding-bottom: 1.5rem; font-size: 1.1875rem }
-.school b { color: var(--gold) }
+.school header { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; font-size: 1.1875rem }
+.school b { color: var(--rust) }
 .school b:before { background: currentColor }
 .school h2 { font-size: 5.625rem; margin: 1.625rem 0 }
 .school p { font-size: 1.4375rem; margin-bottom: 1.25rem }
 .school .actions { margin-top: 4.5rem }
-.portrait-copy .action, .school .pill, .museum-mail .pill, .solution .pill, .city-copy .pill, .book-notes .pill, .postcards .pill { background: var(--gold); color: var(--ink) }
+.portrait-copy .action, .museum-mail .pill, .solution .pill, .city-copy .pill { background: var(--gold); color: var(--ink) }
+.school .pill, .book-notes .pill, .postcards .pill { background: var(--rust); color: var(--paper) }
 
 /* City photographs */
 .cities header { height: 9.625rem; gap: 4.25rem }
@@ -291,11 +298,12 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .credit { height: 4.5625rem; font-size: 0.9375rem; color: var(--muted) }
 
 /* Manuscript light table */
-.books { color: var(--paper); background: var(--green); min-height: 53.75rem; position: relative }
+.books { border-block: 1px solid var(--line); background: #fffaf1; min-height: 53.75rem; position: relative }
 .books .section-bar { position: relative; z-index: 1 }
+.books .section-bar h2 { color: var(--rust) }
 .book-study { align-items: flex-start; min-height: 37.625rem; position: relative }
-.book-study:before { content: ""; position: absolute; top: -6.25rem; left: -4.75rem; width: 56.25rem; height: 53.75rem; background: repeating-radial-gradient(ellipse closest-side, var(--gold) 0 1px, transparent 1px 5px); mask-image: radial-gradient(ellipse closest-side,transparent 68%, black 84%, transparent 99%); opacity: .15; pointer-events: none }
-.manuscript { width: 50.5%; height: 28.625rem; transform: rotate(-5deg); margin: 5.875rem 0 0 1.375rem; position: relative; cursor: zoom-in; box-shadow: 0 0.875rem 2rem #0006 }
+.book-study:before { content: ""; position: absolute; top: -6.25rem; left: -4.75rem; width: 56.25rem; height: 53.75rem; background: repeating-radial-gradient(ellipse closest-side, var(--etched) 0 1px, transparent 1px 5px); mask-image: radial-gradient(ellipse closest-side,transparent 68%, black 84%, transparent 99%); opacity: .15; pointer-events: none }
+.manuscript { width: 50.5%; height: 28.625rem; transform: rotate(-5deg); margin: 5.875rem 0 0 1.375rem; position: relative; cursor: zoom-in; box-shadow: 0 0.75rem 1.7rem #54341630 }
 .manuscript > img { height: 100% }
 .canon .manuscript { width: 21.25rem; height: 33.125rem; margin: 2.125rem 0 0 9.5rem }
 .lens { position: absolute; width: 16.25rem; height: 16.25rem; left: 1rem; bottom: 2rem; border: 3px solid var(--gold); border-radius: 50%; box-shadow: 1px 3px 1.125rem #0005 }
@@ -306,11 +314,11 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .book-study:has([data-panel="3"]:not([hidden])) .lens { display: none }
 .lens:after { content: "+"; position: absolute; bottom: 0.25rem; right: 1.625rem; width: 2.75rem; height: 2.75rem; background: var(--cream); border-radius: 50%; font: 2.25rem/2.75rem Arial; text-align: center; color: var(--ink) }
 .book-notes { width: 37.5%; padding-top: 4rem; z-index: 1 }
-.book-notes .location, .book-tabs [aria-pressed=true] { color: var(--gold) }
+.book-notes .location, .book-tabs [aria-pressed=true] { color: var(--rust) }
 .book-notes h3 { font-size: 3.125rem; margin: 1.25rem 0 1.875rem }
 .book-notes p:not(.location) { font-size: 1.3125rem; min-height: 10.75rem }
 .book-notes .actions { margin-bottom: 1.25rem }
-.film-link { display: flex; align-items: center; gap: .65rem; min-height: 44px; color: var(--gold); font-size: .94rem; font-weight: 500 }
+.film-link { display: flex; align-items: center; gap: .65rem; min-height: 44px; color: var(--rust); font-size: .94rem; font-weight: 500 }
 .film-link::before { content: ""; border-block: .38rem solid transparent; border-left: .62rem solid currentColor }
 .film-link bdi { font-size: .82em }
 .film summary { cursor: pointer }
@@ -323,7 +331,7 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .book-tabs button { border-top: 3px solid transparent; display: flex; align-items: center; gap: 1.25rem; width: 19rem; padding: 1.25rem 0; font-size: 1.4375rem; font-weight: 700 }
 .book-tabs [aria-pressed=true] { border-color: currentColor }
 .book-tabs img { width: 5.25rem; height: 5rem }
-.book-tabs small { display: block; font-weight: 400; margin-top: 0.5rem; color: var(--paper) }
+.book-tabs small { display: block; font-weight: 400; margin-top: 0.5rem; color: var(--muted) }
 .book-tabs p { margin-right: auto; font-size: 1.125rem }
 
 /* Time comparison */
@@ -363,40 +371,73 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .question, .solution { padding-top: 2.75rem; padding-bottom: 2.25rem; align-items: flex-start }
 .quiz figure { width: 51%; padding-top: 1.375rem }
 .quiz figure img { aspect-ratio: 1.5 }
-.question figure img {
-  mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent),
-              linear-gradient(transparent, black 9% 90%, transparent);
+/* The photograph and the line drawing share a 640 by 444 canvas. */
+.plate-detail { width: 100%; display: block; aspect-ratio: 640/444; position: relative; cursor: zoom-in }
+.plate-drawing, .plate-window { position: absolute; inset: 0; width: 100%; height: 100%; direction: ltr; color: var(--gold) }
+.plate-window { clip-path: var(--window); overflow: hidden }
+.plate-window img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--crop, 1)); transform-origin: var(--focus, center) }
+.plate-moon { --window: url(#window-moon); --focus: 34% 39% }
+.plate-moon img { object-position: 0 0; translate: 11% 8% }
+.plate-ambulances { --window: url(#window-ambulances); --crop: 3.6; --focus: 0 17% }
+.plate-ambulances .plate-window {
+  mask-image: linear-gradient(transparent, black 18% 73%, transparent 92%),
+              linear-gradient(to right, transparent, black 10% 90%, transparent);
   mask-composite: intersect;
 }
+.plate-sindh { --window: url(#window-sindh); --focus: 42% 65% }
+.plate-detail:after {
+  content: "+"; position: absolute; bottom: 5%; left: 5%; width: 46px;
+  border: 1px solid var(--gold); border-radius: 50%; background: var(--green);
+  color: var(--gold); text-align: center; font: 28px/46px Arial;
+}
+.plate-detail[aria-pressed=true] { cursor: zoom-out }
+.plate-detail[aria-pressed=true] img { transform: scale(calc(var(--crop, 1) * 1.65)) }
+.plate-ambulances[aria-pressed=true] img { transform-origin: 0 23% }
+.plate-ambulances[aria-pressed=true] .plate-window {
+  clip-path: none;
+  mask-image: radial-gradient(ellipse 54% 41% at 50% 60%, black 60%, transparent 94%);
+}
+.plate-detail[aria-pressed=true]:after { content: "−"; background: var(--gold); color: var(--green) }
+@media (prefers-reduced-motion: no-preference) {
+  .plate-window img { transition: transform .45s ease }
+}
+.quiz-plate figcaption { text-align: center; display: grid; gap: .4rem; font-size: 1rem }
+.quiz-plate bdi { color: var(--gold); padding-left: .8rem; border-left: 1px solid var(--gold); margin-left: .8rem }
+.quiz-plate figcaption span + span { font-size: .9rem; color: var(--gold) }
+.quiz-plate a { text-decoration: underline; text-underline-offset: .2em }
 .quiz figcaption { margin-top: 0.875rem }
 .question-copy, .solution > div { width: 46.5%; padding-right: 3.5rem; position: relative }
-.question-copy:before { content: ""; position: absolute; right: 0; width: 1px; background: var(--on-dark-line); inset-block: 0.875rem 2.25rem }
+
 .quiz small, .answers b, .question-copy p, .solution strong { color: var(--gold) }
 .quiz h3 { font-size: 2.21rem; margin: 0.75rem 0 2.25rem }
-.answers { display: grid; gap: 0.5rem }
-.answers button { padding: 0.75rem 1.25rem; background: color-mix(in srgb,var(--green),var(--paper) 6%); border-radius: 0.375rem; border: 1px solid var(--on-dark-line); font-size: 1.4375rem; min-height: 4.375rem }
-.answers button:after { content: "←"; float: left }
-.answers button.retry:after { content: "×" }
-.answers button:hover, .answers button.retry { border-color: var(--gold) }
-.answers b { border-left: 1px solid var(--on-dark-line); display: inline-block; width: 2.875rem; margin-left: 1.5rem; color: var(--gold) }
-.question-copy p { margin-top: 1.375rem; min-height: 6.625rem; font-weight: 600 }
-.question-copy .outline { width: 13.75rem }
-.solution figure img { object-fit: contain }
-.solution figure img[src*="thumb-"] {
-  width: min(70%, 15rem);
-  aspect-ratio: 1;
-  margin: 1rem auto 2rem;
-  border: .6rem solid var(--paper);
-  outline: 1px solid var(--gold);
-  outline-offset: .6rem;
+.answers { border-block-start: 1px solid var(--line) }
+.answers button {
+  display: flex; align-items: center; width: 100%; border-bottom: 1px solid var(--line);
+  font-size: 1.44rem; min-height: 4.35rem; gap: 1.2rem;
 }
+.answers b { font-size: 1rem; width: 1.5em; text-align: center }
+.answers button:after { content: "←"; margin-inline-start: auto; color: var(--gold); opacity: 0 }
+.answers button:is(:hover,:focus-visible):after { opacity: 1 }
+.answers button.retry:after { content: "×"; opacity: 1 }
+.answers button.retry { color: var(--gold) }
+.question-copy p { margin-top: 1rem; min-height: 3em; font-size: 1.05rem }
+.question-copy .outline { width: auto; min-width: 12rem; white-space: nowrap }
+.quiz-person { display: flex; gap: 1rem; align-items: center }
+.quiz-person img { width: 4rem; aspect-ratio: 1; border-radius: 50% }
+.solution figure img { object-fit: contain }
+.solution figure img[src$="sindh.webp"] { object-fit: cover; object-position: center 58% }
 .solution h4, .solution .actions { margin: 1.875rem 0 0.625rem }
 .solution p { margin-bottom: 1.125rem }
 .quiz-end { text-align: center }
 .quiz-end h3 { margin-top: 4rem }
-.quiz-end > div { display: flex; justify-content: center; gap: 1.875rem; margin: 1.875rem 0 }
+.quiz-end > div { display: flex; align-items: flex-start; justify-content: center; gap: 1.875rem; margin: 1.875rem 0 }
 .review-answer { text-align: center; width: 20% }
-.review-answer img { aspect-ratio: 1; margin-bottom: 0.75rem }
+.review-answer img { aspect-ratio: 1; border-radius: 50%; margin-bottom: 1.25rem; outline: 1px solid var(--gold); outline-offset: 5px }
+.review-answer:hover { color: var(--gold) }
+.solution-photo { display: block; width: 100%; position: relative; cursor: zoom-in }
+.solution-photo::after { content: "+"; position: absolute; bottom: .75rem; left: .75rem; color: var(--green); background: var(--paper); width: 44px; font: 26px/44px Arial; border-radius: 50%; text-align: center }
+.solution-photo img { object-fit: cover }
+.solution figcaption a { color: var(--gold); text-decoration: underline }
 
 /* Evidence desk */
 .evidence { background: linear-gradient(#fbf2e55c,#fbf2e55c),var(--paper) url(../assets/images/desk.webp) center/cover no-repeat; color: var(--green); min-height: 50.25rem; padding: 0.5rem 0 2.25rem }
@@ -426,7 +467,28 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 
 /* Closing cards and museum directory */
 .site-footer { background: var(--green); color: var(--paper) }
-.postcards { min-height: 30.125rem; background: linear-gradient(to bottom,var(--green),transparent 7% 93%,var(--green)),url(../assets/images/profile-left.webp) left center/auto 100% no-repeat,url(../assets/images/profile-right.webp) right center/auto 100% no-repeat,#0b302c; display: grid; place-items: center; text-align: center; border-bottom: 1px solid var(--line) }
+.postcards {
+  position: relative;
+  isolation: isolate;
+  min-height: 30.125rem;
+  background: var(--paper);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.postcards::before, .postcards::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 25%;
+  z-index: -1;
+  background: url(../assets/images/directory/profile.svg) left center/contain no-repeat;
+  opacity: .6;
+}
+.postcards::before { left: 0 }
+.postcards::after { right: 0; transform: scaleX(-1) }
 .prints { display: flex; justify-content: center; padding-top: 1rem }
 .prints img { width: 7.5rem; height: 8.75rem; transform: rotate(13deg); border: 0.375rem solid var(--paper); box-shadow: 0 0.25rem 0.75rem #0004; filter: grayscale(1) }
 .prints img + img { margin-right: -1.625rem; transform: rotate(-13deg) }
@@ -605,7 +667,7 @@ html:has(dialog[open]) { overflow: hidden }
   .lens:after { width: 40px; height: 40px; bottom: -8px; right: 2px }
   .book-notes h3 { font-size: min(8.4vw,34px); margin: 0 0 12px }
   .book-notes .location { font-size: 15px }
-  .book-notes p:not(.location) { font-size: min(4vw,16px); min-height: 98px; color: var(--paper) }
+  .book-notes p:not(.location) { font-size: min(4vw,16px); min-height: 98px; margin-bottom: 14px; color: var(--ink) }
   .book-notes .actions button { font-size: 15px; padding-inline: 14px }
   .book-tabs button { width: 50%; gap: 6px; font-size: min(3.35vw,15px) }
   .book-tabs img { width: 48px; height: 64px }
@@ -629,19 +691,25 @@ html:has(dialog[open]) { overflow: hidden }
   .years button { font-size: 20px }
   .years [data-step] { position: absolute; top: -48px; right: 0 }
   .years [data-step]:last-child { left: 0; right: auto }
-  .quiz { min-height: 818px }
-  .quiz i { width: 102px; height: 3px }
+  .quiz { min-height: 730px }
+  .quiz i { width: 68px; height: 3px }
   .quiz .section-bar span { font-size: 13px; gap: 12px }
   .question,.solution { padding-top: 12px }
   .quiz figure { width: 92%; margin: 0 auto 17px; padding: 0 }
-  .quiz figcaption { margin: 0 }
+  .quiz figcaption { margin-top: 9px; font-size: 13px }
+  .quiz-plate figcaption { gap: 0 }
+  .quiz-plate figcaption span + span { font-size: 12px }
+  .quiz .quiz-plate { width: 100%; max-width: 420px }
+  .plate-detail:after { inset: auto auto 0 5px; width: 40px; line-height: 40px }
   .quiz h3 { font-size: min(5.76vw,23px); margin: 8px 0 16px }
-  .answers button { min-height: 50px; font-size: 18px; padding: 8px 14px }
-  .answers b { width: 34px; margin-left: 16px }
-  .question-copy p { margin-top: 16px; min-height: 103px }
-  .question-copy .outline { width: 48% }
-  .quiz-end > div { gap: 10px }
-  .review-answer { width: 31%; font-size: 14px }
+  .answers button { min-height: 52px; font-size: 18px; gap: 10px }
+  .answers b { font-size: 15px }
+  .question-copy p { margin-top: 10px; min-height: 2.9em; font-size: 15px }
+  .question-copy .outline { min-width: 0; width: 48%; padding-inline: 6px }
+  .quiz .quiz-end h3 { margin-block: 2rem 1rem }
+  .review-answer { width: 29%; font-size: 14px; align-self: flex-start }
+  .quiz-end > div { gap: 6%; margin: 3rem 0 }
+  .quiz:has(.quiz-end:not([hidden])) { min-height: 535px }
   .evidence { background: var(--paper); padding-top: 0; min-height: 845px }
   .case { display: flex; flex-direction: column }
   .case-file { min-height: 0; padding: 0; display: contents }
@@ -660,7 +728,8 @@ html:has(dialog[open]) { overflow: hidden }
   .document h4 { font-size: 20px }
   .document button { padding: 10px 0; gap: 12px }
   .case-tabs button { font-size: 16px }
-  .postcards { min-height: 383px; background-image: linear-gradient(to bottom,var(--green),transparent 6% 40%,#0b302c 54%,var(--green)),url(../assets/images/profile-left.webp),url(../assets/images/profile-right.webp); background-size: 100% 100%,21% 54%,21% 54%; background-position: center,left top,right top }
+  .postcards { min-height: 383px }
+  .postcards::before, .postcards::after { width: 19%; bottom: 48% }
   .postcards h2 { font-size: min(8.6vw,36px); margin: 42px 0 32px }
   .prints img { width: 74px; height: 86px; border-width: 4px }
   .prints img + img { margin-right: -12px }
@@ -689,7 +758,7 @@ html:has(dialog[open]) { overflow: hidden }
   .hero .slide-controls button { width: 37px; height: 37px }
   .hero .slide-controls output { font-size: 11px }
   .hero .action { font-size: 13px }
-  .quiz i { width: 60px }
+  .quiz i { display: none }
   .city-copy .pill { width: auto }
 }
 /* Motion follows the selected story and the physical object being examined. */
@@ -716,7 +785,7 @@ html:has(dialog[open]) { overflow: hidden }
   .postcards:has(.pill:is(:hover,:focus-visible)) .prints img:first-child { translate: 12% -5%; rotate: 5deg }
   .postcards:has(.pill:is(:hover,:focus-visible)) .prints img:last-child { translate: -12% -5%; rotate: -5deg }
   .answers button, .document button { transition: background .22s, border-color .22s }
-  .answers button:is(:hover,:focus-visible) { background: color-mix(in srgb,var(--green),var(--paper) 14%) }
+  .answers button:is(:hover,:focus-visible) { color: var(--gold) }
   .document button:not([aria-pressed=true]):hover { background: var(--paper) }
 }
 @media (scripting: none) {

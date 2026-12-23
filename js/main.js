@@ -130,6 +130,9 @@ function resetQuestion(question) {
   question.nextElementSibling.hidden = true;
   const feedback = question.querySelector('[role=status]');
   feedback.textContent = feedback.dataset.default;
+  const detail = question.querySelector('[data-magnify]');
+  detail.setAttribute('aria-pressed', 'false');
+  detail.setAttribute('aria-label', 'تكبير تفصيلة من الصورة');
   question.querySelector('[data-hint]').textContent = 'أعطني تلميحا';
   question.querySelectorAll('.retry').forEach(button => button.classList.remove('retry'));
 }
@@ -141,6 +144,12 @@ document.querySelectorAll('.quiz .question').forEach(question => {
   question.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
+    if (button.hasAttribute('data-magnify')) {
+      const zoomed = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!zoomed));
+      button.setAttribute('aria-label', zoomed ? 'تكبير تفصيلة من الصورة' : 'تصغير الصورة');
+      return;
+    }
     question.querySelectorAll('.retry').forEach(item => item.classList.remove('retry'));
     if (button === hint) {
       const visible = feedback.textContent === hint.dataset.hint;
@@ -186,7 +195,7 @@ document.addEventListener('click', event => {
   if (trigger) {
     const dialog = document.getElementById(trigger.dataset.open);
     if (dialog.matches('.zoom-dialog') && window.PhotoSwipe) {
-      openManuscripts(dialog, trigger);
+      openReader(dialog, trigger, [...document.querySelectorAll('.zoom-dialog')]);
       return;
     }
     dialog.showModal();
@@ -343,15 +352,23 @@ if (resultIndex && destination?.matches('[data-switch]') &&
 }
 
 
-// The native dialogs also provide the image and attribution for each slide.
-function openManuscripts(selected, trigger) {
-  const copies = [...document.querySelectorAll('.zoom-dialog')];
+// Show only the answered question so later clues stay hidden.
+document.querySelectorAll('.solution-photo').forEach(link => {
+  link.addEventListener('click', event => {
+    const figure = link.closest('figure');
+    if (!window.PhotoSwipe || !link.querySelector('img').naturalWidth || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    openReader(figure, link, [figure]);
+  });
+});
+
+function openReader(selected, trigger, copies) {
   const reader = new PhotoSwipe({
     dataSource: copies.map(copy => ({
       src: copy.querySelector('img').src,
       alt: copy.querySelector('img').alt,
-      width: Number(copy.dataset.width),
-      height: Number(copy.dataset.height)
+      width: Number(copy.dataset.width) || copy.querySelector('img').naturalWidth,
+      height: Number(copy.dataset.height) || copy.querySelector('img').naturalHeight
     })),
     index: copies.indexOf(selected),
     mainClass: 'manuscript-reader',
@@ -372,13 +389,14 @@ function openManuscripts(selected, trigger) {
   const tools = document.querySelector('#manuscript-tools').content.firstElementChild.cloneNode(true);
   const reset = tools.querySelector('[data-scale="fit"]');
   reader.on('afterInit', () => {
-    reader.element.setAttribute('aria-label', 'فحص المخطوطات');
+    reader.element.setAttribute('aria-label', copies.length === 1 ? 'فحص الصورة' : 'فحص المخطوطات');
     reader.element.append(tools);
   });
   reader.on('change', () => {
     const current = copies[reader.currIndex];
     tools.querySelector('strong').textContent = current.getAttribute('aria-label');
-    tools.querySelector('a').href = current.querySelector('a').href;
+    if (copies.length === 1) tools.querySelector('a').textContent = 'مصدر الصورة';
+    tools.querySelector('a').href = current.querySelector('a[target]').href;
   });
   reader.on('zoomPanUpdate', ({ slide }) => {
     if (slide !== reader.currSlide) return;

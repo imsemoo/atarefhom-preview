@@ -7,11 +7,11 @@
   <meta name="description" content="اكتشف حكايات أعلام المسلمين من خلال صورهم ومدنهم ومخطوطاتهم وشواهد من حياتهم">
   <meta name="theme-color" content="#fbf2e5">
   <link rel="stylesheet" href="vendor/photoswipe/dist/photoswipe.css">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <script defer src="vendor/photoswipe/dist/umd/photoswipe.umd.min.js"></script>
   <script defer src="vendor/media-chrome/dist/iife/index.js"></script>
   <script defer src="vendor/embla/embla-carousel.umd.js"></script>
-  <script defer src="js/main.js?v=9"></script>
+  <script defer src="js/main.js?v=10"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">تخط إلى المحتوى</a>
@@ -684,21 +684,49 @@
         <article data-panel="0">
           <header class="section-bar"><h2>اختبر معرفتك</h2><span>الأولى من ثلاث<i style="--round:0"></i></span></header>
           <div class="question">
-            <figure><img src="assets/images/quiz-moon.webp" alt="" loading="lazy"><figcaption>رسم تفسيري بالذكاء الاصطناعي</figcaption></figure>
+            <figure class="quiz-plate">
+              <button class="plate-detail plate-moon" data-magnify aria-label="تكبير تفصيلة من الصورة" aria-pressed="false">
+                <svg class="plate-drawing" viewBox="0 0 640 444" aria-hidden="true" fill="none" stroke="currentColor">
+                  <defs><clipPath id="window-moon" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".41" transform="translate(.153125 0) scale(.69375 1)"/></clipPath></defs>
+                  <g transform="rotate(-19 320 222)">
+                    <ellipse cx="320" cy="222" rx="325" ry="116"/>
+                    <ellipse cx="320" cy="222" rx="315" ry="108" opacity=".4"/>
+                    <circle cx="12" cy="185" r="6" fill="currentColor"/>
+                    <circle cx="636" cy="195" r="4" fill="currentColor"/>
+                  </g>
+                  <circle cx="320" cy="222" r="201" stroke-dasharray="1 5" stroke-width="6"/>
+                  <circle cx="320" cy="222" r="190"/>
+                  <path d="M92 222H548M320 5V439" opacity=".5"/>
+                  <g transform="translate(523 79)">
+                    <circle r="27" fill="#002d28"/>
+                    <path d="M0 -27A27 27 0 1 1 0 27Q32 0 0 -27" fill="currentColor"/>
+                  </g>
+                  <circle cx="136" cy="354" r="9" fill="#d34b2b" stroke="none"/>
+                </svg>
+                <span class="plate-window"><img src="assets/images/moon.webp" alt="رسم يبين اختلاف الجزء المضيء من القمر" loading="lazy"></span>
+              </button>
+              <figcaption>
+                <span><bdi>01</bdi><strong>أطوار القمر</strong>　تفصيل من نسخة لاحقة</span>
+                <span>مقتطف من الصورة　<a href="https://commons.wikimedia.org/wiki/File:Lunar_phases_al-Biruni.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a> </span>
+              </figcaption>
+            </figure>
             <div class="question-copy">
               <small>من صاحب الكتاب</small>
-              <h3>من كتب لريحانة كتابا يشرح<br>فيه علوم الفلك بالسؤال والجواب</h3>
+              <h3>من كتب لريحانة عن الفلك<br>بطريقة السؤال والجواب</h3>
               <div class="answers">
                 <button data-retry="ابن سينا عاصر صاحبنا وألف القانون في الطب"><b>أ</b>ابن سينا</button>
                 <button data-retry="علم ابن باديس في قسنطينة بعد ذلك بقرون"><b>ب</b>عبد الحميد بن باديس</button>
                 <button data-correct><b>ج</b>أبو الريحان البيروني</button>
               </div>
-              <p role="status" data-default="تأمل الرسم ثم اختر اسما">تأمل الرسم ثم اختر اسما</p>
+              <p role="status" data-default=""></p>
               <div class="actions"><button class="outline" data-hint="كتب التفهيم في غزنة عام 1029">أعطني تلميحا</button><button class="under" data-reveal>اكشف الحكاية</button></div>
             </div>
           </div>
           <div class="solution" hidden>
-            <figure><img src="assets/images/moon.webp" alt="" loading="lazy"><figcaption>رسم من نسخة لاحقة من التفهيم</figcaption></figure>
+            <figure aria-label="التفهيم">
+              <a class="solution-photo" href="assets/images/moon.webp" aria-label="افتح الصورة الكاملة"><img src="assets/images/moon.webp" alt="" loading="lazy"></a>
+              <figcaption>رسم من نسخة لاحقة من التفهيم　<a href="https://commons.wikimedia.org/wiki/File:Lunar_phases_al-Biruni.jpg" target="_blank" rel="noopener">المصدر</a></figcaption>
+            </figure>
             <div>
               <strong>إجابة صحيحة</strong>
               <h3>أبو الريحان البيروني</h3>
@@ -713,7 +741,24 @@
         <article data-panel="1" hidden>
           <header class="section-bar"><h2>اختبر معرفتك</h2><span>الثانية من ثلاث<i style="--round:1"></i></span></header>
           <div class="question">
-            <figure><img src="assets/images/quiz-relief.webp" alt="" loading="lazy"><figcaption>رسم تفسيري بالذكاء الاصطناعي</figcaption></figure>
+            <figure class="quiz-plate">
+              <button class="plate-detail plate-ambulances" data-magnify aria-label="تكبير تفصيلة من الصورة" aria-pressed="false">
+                <svg class="plate-drawing" viewBox="0 0 640 444" aria-hidden="true" fill="none" stroke="currentColor">
+                  <defs><clipPath id="window-ambulances" clipPathUnits="objectBoundingBox"><path transform="scale(.0015625 .002252252)" d="M0 224H44Q43 214 52 214L134 211L146 216L155 211L213 210L222 205L285 202L295 209L309 211V196L340 193L343 216H361L351 206Q348 196 364 194L427 191Q431 180 448 179L535 176Q559 179 546 192H561V179L607 173L595 161Q593 143 640 143V444H0Z"/></clipPath></defs>
+                  <path d="M222 240A177 177 0 1 1 570 240Z" fill="#b84023" stroke="none"/>
+                  <circle cx="396" cy="207" r="189" stroke-dasharray="1 4"/>
+                  <path d="M18 155H107L125 128L147 170L180 39L206 192L224 127L242 155H620" stroke-width="2"/>
+                  <circle cx="18" cy="155" r="5" fill="currentColor"/>
+                  <circle cx="620" cy="155" r="5" fill="currentColor"/>
+                  <path d="M145 406H568M182 414H535M238 422H470"/>
+                </svg>
+                <span class="plate-window"><img src="assets/images/ambulances.webp" alt="صف من سيارات الإسعاف في باكستان" loading="lazy"></span>
+              </button>
+              <figcaption>
+                <span><bdi>02</bdi><strong>سيارات الإسعاف</strong>　باكستان عام 2016</span>
+                <span>مقتطف من الصورة　<a href="https://commons.wikimedia.org/wiki/File:Pakistan_International_Airlines_Flight_661_crash_Edhi.jpg" target="_blank" rel="noopener">صوت أمريكا</a> واجد حسين شاه</span>
+              </figcaption>
+            </figure>
             <div class="question-copy">
               <small>من صاحب الأثر</small>
               <h3>من أسس في باكستان<br>شبكة إسعاف يديرها متطوعون</h3>
@@ -722,15 +767,18 @@
                 <button data-correct><b>ب</b>عبد الستار إيدهي</button>
                 <button data-retry="بدأ يونس تجربة القروض الصغيرة في بنغلاديش"><b>ج</b>محمد يونس</button>
               </div>
-              <p role="status" data-default="تأمل الرسم ثم اختر اسما">تأمل الرسم ثم اختر اسما</p>
+              <p role="status" data-default=""></p>
               <div class="actions"><button class="outline" data-hint="بدأ في كراتشي وتحمل المؤسسة اسم عائلته">أعطني تلميحا</button><button class="under" data-reveal>اكشف الحكاية</button></div>
             </div>
           </div>
           <div class="solution" hidden>
-            <figure><img src="assets/images/thumb-edhi.webp" alt="" loading="lazy"><figcaption>صورة أرشيفية</figcaption></figure>
+            <figure aria-label="إسعاف إيدهي">
+              <a class="solution-photo" href="assets/images/ambulances.webp" aria-label="افتح الصورة الكاملة"><img src="assets/images/ambulances.webp" alt="سيارات إسعاف مؤسسة إيدهي" loading="lazy"></a>
+              <figcaption>باكستان عام 2016 تصوير واجد حسين شاه لصوت أمريكا　<a href="https://commons.wikimedia.org/wiki/File:Pakistan_International_Airlines_Flight_661_crash_Edhi.jpg" target="_blank" rel="noopener">المصدر</a></figcaption>
+            </figure>
             <div>
               <strong>إجابة صحيحة</strong>
-              <h3>عبد الستار إيدهي</h3>
+              <h3 class="quiz-person"><img src="assets/images/thumb-edhi.webp" alt="" loading="lazy">عبد الستار إيدهي</h3>
               <small>كراتشي    باكستان</small>
               <h4>من يرد على نداء المريض</h4>
               <p>في كراتشي كرس إيدهي حياته لخدمة الفقراء<br>وأسس مع متطوعين شبكة إسعاف امتد عملها<br>إلى أنحاء باكستان</p>
@@ -742,24 +790,47 @@
         <article data-panel="2" hidden>
           <header class="section-bar"><h2>اختبر معرفتك</h2><span>الثالثة من ثلاث<i style="--round:2"></i></span></header>
           <div class="question">
-            <figure><img src="assets/images/quiz-science.webp" alt="" loading="lazy"><figcaption>رسم تفسيري بالذكاء الاصطناعي</figcaption></figure>
+            <figure class="quiz-plate">
+              <button class="plate-detail plate-sindh" data-magnify aria-label="تكبير تفصيلة من الصورة" aria-pressed="false">
+                <svg class="plate-drawing" viewBox="0 0 640 444" aria-hidden="true" fill="none" stroke="currentColor">
+                  <defs><clipPath id="window-sindh" clipPathUnits="objectBoundingBox"><path transform="scale(.0015625 .002252252)" d="M30 357C160 277 104 78 309 93C470 104 499 160 612 77C526 188 559 361 336 351C160 344 145 296 30 357Z"/></clipPath></defs>
+                  <circle cx="154" cy="130" r="102" fill="#bc492b" stroke="none"/>
+                  <g id="river-lines">
+                    <path d="M9 292C119 300 96 57 297 69S467 129 622 44"/>
+                    <path d="M8 303C128 309 98 67 297 77S474 138 626 53"/>
+                    <path d="M8 314C136 323 103 75 298 85S477 147 630 62"/>
+                  </g>
+                  <use href="#river-lines" transform="rotate(180 320 222)"/>
+                  <circle cx="56" cy="353" r="6" fill="currentColor"/>
+                  <circle cx="589" cy="88" r="5" fill="currentColor"/>
+                </svg>
+                <span class="plate-window"><img src="assets/images/sindh.webp" alt="صورة جوية للمياه حول بيوت وطرق في إقليم السند" loading="lazy"></span>
+              </button>
+              <figcaption>
+                <span><bdi>03</bdi><strong>بعد الفيضان</strong>　السند عام 2022</span>
+                <span>مقتطف من الصورة　<a href="https://commons.wikimedia.org/wiki/File:Flood_in_Pakistan_2022.png" target="_blank" rel="noopener">علي حيدر جونيجو</a> <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" dir="ltr">CC BY 2.0</a></span>
+              </figcaption>
+            </figure>
             <div class="question-copy">
               <small>من صاحبة المبادرة</small>
-              <h3>من أعلنت عن منح لتعود البنات<br>إلى الدراسة بعد الفيضانات</h3>
+              <h3>من أعلنت عن منح لعودة البنات<br>إلى المدارس بعد الفيضان</h3>
               <div class="answers">
                 <button data-correct><b>أ</b>ملالا يوسفزاي</button>
                 <button data-retry="دعمت مؤسسة توكل كرمان مدارس في اليمن"><b>ب</b>توكل كرمان</button>
                 <button data-retry="ساهمت حياة سندي في تطوير فحوص طبية ورقية"><b>ج</b>حياة سندي</button>
               </div>
-              <p role="status" data-default="تأمل الرسم ثم اختر اسما">تأمل الرسم ثم اختر اسما</p>
+              <p role="status" data-default=""></p>
               <div class="actions"><button class="outline" data-hint="بدأت تدافع عن حقها في التعليم في وادي سوات">أعطني تلميحا</button><button class="under" data-reveal>اكشف الحكاية</button></div>
             </div>
           </div>
           <div class="solution" hidden>
-            <figure><img src="assets/images/thumb-malala.webp" alt="" loading="lazy"><figcaption>صورة أرشيفية</figcaption></figure>
+            <figure aria-label="فيضانات السند">
+              <a class="solution-photo" href="assets/images/sindh.webp" aria-label="افتح الصورة الكاملة"><img src="assets/images/sindh.webp" alt="صورة جوية لفيضانات السند" loading="lazy"></a>
+              <figcaption>السند عام 2022　<a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Flood_in_Pakistan_2022.png">علي حيدر جونيجو</a>　<a class="under" href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" dir="ltr">CC BY 2.0</a>　<a href="https://commons.wikimedia.org/wiki/File:Flood_in_Pakistan_2022.png" target="_blank" rel="noopener">المصدر</a></figcaption>
+            </figure>
             <div>
               <strong>إجابة صحيحة</strong>
-              <h3>ملالا يوسفزاي</h3>
+              <h3 class="quiz-person"><img src="assets/images/thumb-malala.webp" alt="" loading="lazy">ملالا يوسفزاي</h3>
               <small>باكستان    تعليم البنات</small>
               <h4>حين غمرت المياه المدارس</h4>
               <p>بعد فيضانات باكستان أعلنت ملالا عن منح<br>جديدة بقيمة خمسة وسبعين ألف دولار لدعم<br>عودة الفتيات إلى الدراسة</p>
@@ -772,7 +843,11 @@
           <header class="section-bar"><h2>اختبر معرفتك</h2>اكتملت الرحلة</header>
           <h3>ثلاث حكايات اكتشفتها</h3>
           <p>اختر حكاية للعودة إليها</p>
-          <div><button data-show="1" class="review-answer"><img src="assets/images/thumb-edhi.webp" alt="" loading="lazy">عبد الستار إيدهي</button><button data-show="0" class="review-answer"><img src="assets/images/moon.webp" alt="" loading="lazy">أبو الريحان البيروني</button><button data-show="2" class="review-answer"><img src="assets/images/thumb-malala.webp" alt="" loading="lazy">ملالا يوسفزاي</button></div>
+          <div>
+            <button data-show="0" class="review-answer"><img src="assets/images/moon.webp" alt="" loading="lazy">أبو الريحان البيروني</button>
+            <button data-show="1" class="review-answer"><img src="assets/images/ambulances.webp" alt="" loading="lazy">عبد الستار إيدهي</button>
+            <button data-show="2" class="review-answer"><img src="assets/images/sindh.webp" alt="" loading="lazy">ملالا يوسفزاي</button>
+          </div>
           <button data-show="0" class="pill replay">العب من جديد</button>
         </article>
       </div>
