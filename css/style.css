@@ -141,14 +141,6 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .portrait-gallery { position: relative }
 .portrait { width: 45.35% }
 .portrait img { aspect-ratio: 1 }
-.portrait:not([data-open="story-sindi"]) img {
-  filter: url("#portrait-paper");
-  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-}
-/* Retain the finer silver beard and shirt highlights within the cutout */
-.portrait[data-open="story-edhi"] {
-  background: radial-gradient(ellipse 23% 30% at 48% 44%, var(--paper) 68%, transparent);
-}
 .portrait-copy { width: 49%; padding-top: 0.625rem }
 .portrait-copy .location { color: var(--gold) }
 .portrait-copy .location:before, .school b:before { content: ""; display: inline-block; width: 0.5625rem; height: 0.5625rem; background: var(--gold); border-radius: 50%; margin-left: 0.5625rem }
