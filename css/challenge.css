@@ -1,0 +1,136 @@
+/* Shared controls */
+.challenge { background: #f8f2e7 }
+.challenge h1, .challenge h2, .candidates strong, .round-list strong { font-family: Alexandria, Readex, sans-serif; font-weight: 750; line-height: 1.45 }
+.game-nav, .round-title, .continue, .discovery header .wrap { display: flex; align-items: center; justify-content: space-between }
+.game-nav { min-height: 5.6rem; font-weight: 600; font-size: 1.125rem }
+.challenge a:hover { text-decoration: underline; text-underline-offset: .3em }
+.challenge .start, .help summary, .continue a:nth-child(2) {
+  display: inline-block;
+  text-align: center;
+  background: var(--green);
+  color: var(--paper);
+  padding: .75rem 1.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.challenge .start:hover, .help summary:hover { background: #154b41 }
+.challenge small, .discovery figcaption { display: block; text-align: center; margin: 1rem 0; color: var(--muted); font-size: max(13px, .94rem) }
+.challenge img[width] { aspect-ratio: 1; height: auto; border-radius: 50% 50% 0 0; border: 1px solid #c7a56b; mix-blend-mode: multiply; object-fit: contain }
+.challenge main:focus, .challenge section:focus { outline: none; box-shadow: none }
+
+/* Question and chapter markers */
+.riddle, .notebook header, .discovery header { background: var(--green); color: var(--paper); text-align: center; padding-block: 2rem }
+.riddle { position: relative; isolation: isolate; padding: 1.3rem 0 .5rem }
+.riddle::before, .riddle::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 22%;
+  z-index: -1;
+  background: url(../assets/images/story-wave.svg) left center / contain no-repeat;
+  opacity: .73;
+}
+.riddle::after { left: auto; right: 0; transform: scaleX(-1) }
+.riddle p, .notebook header p, .discovery header h1 { color: var(--gold) }
+.riddle h1 { margin: .8rem auto .45rem; max-width: 65%; font-size: clamp(28px, 2.85vw, 48px); text-wrap: balance }
+.riddle nav { display: flex; justify-content: center; gap: .55rem }
+.riddle nav a { width: 4rem; height: 44px; display: grid; align-items: center }
+.riddle nav a::before { content: ""; height: 3px; background: #ffffff66 }
+.riddle nav a:is(:hover,[aria-current])::before { background: var(--gold) }
+.riddle nav a.completed::before { background: var(--paper) }
+.round-title { padding-block: 1.35rem .35rem }
+.round-title h2 { font-size: 1.5rem }
+.round-title span, .help, .discovery h3, .reference, .again, .round-list b { color: var(--rust) }
+.candidates { display: grid; grid-template-columns: repeat(3,1fr); text-align: center }
+.candidates a { position: relative; padding-inline: 12%; min-width: 0 }
+.candidates a + a::before { content: ""; position: absolute; inset: 12% 0 10% auto; border-right: 1px solid var(--line) }
+.candidates strong { font-size: 1.7rem; display: block; margin-top: .25rem }
+.candidates a::after { content: "←"; color: var(--rust); position: absolute; left: 10%; bottom: 0 }
+.candidates span { display: none }
+.help { text-align: center; position: relative; padding-bottom: 2rem; font-weight: 600 }
+.help summary { list-style: none; min-width: 14rem }
+.help summary::-webkit-details-marker { display: none }
+.help > a { position: absolute; top: .75rem; right: calc(50% + 10rem) }
+.help details[open] { display: flex; flex-direction: column-reverse; align-items: center }
+.help details[open] summary { background: transparent; color: var(--rust); text-decoration: underline; font-size: 1rem }
+.help:has(details[open]) > a { position: static; display: inline-block; padding: .5rem }
+
+/* The chosen person's story */
+.discovery header { padding: 1.6rem 0 }
+.discovery header h1 { font-size: 2.2rem }
+.discovery header a { background: var(--paper); color: var(--green); padding: .55rem 2rem }
+.discovery-body { display: grid; grid-template-columns: 1fr .93fr; align-items: center; gap: 6%; padding-block: 2rem }
+.discovery figure { grid-area: 1/2 }
+.discovery h2 { font-size: 3rem }
+.discovery h3 { font-size: 1.65rem; margin-block: .6rem 1.25rem }
+.discovery p { font-size: 1.45rem; line-height: 1.85 }
+.reference { font-size: 1.1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line) }
+.reference a, .again { text-decoration: underline; text-underline-offset: .3em }
+.discovery .explanation { font-size: 1.3rem; font-weight: 600; margin-block: 1.25rem 2rem }
+.continue { gap: 1rem; justify-content: center }
+.continue a:nth-child(2) { background: var(--gold); color: var(--green) }
+.discovery .continue a { flex: 1; padding-inline: .3rem }
+.again { display: block; text-align: center; margin-top: 1rem; padding: .6rem }
+.round-list { padding-block: 3rem }
+.round-list h1 { margin-bottom: 1.5rem }
+.round-list a { border-top: 1px solid var(--line); padding-block: 1.8rem; display: flex; gap: 2rem; align-items: center }
+.round-list strong { font-size: 1.6rem; width: 28% }
+.round-list span { flex: 1 }
+.notebook h1 { font-size: 3.25rem }
+.collection { display: grid; grid-template-columns: repeat(6,1fr); gap: 2rem 1rem; text-align: center; font-weight: 600; margin-block: 2rem; font-size: 1.1rem }
+.collection img { margin-bottom: .6rem }
+.notebook .continue { padding-block: 1rem 3rem }
+@media (prefers-reduced-motion:no-preference) {
+  .challenge section:not([hidden]) { animation: reveal .28s ease-out }
+  .challenge img[width] { transition: transform .3s }
+  .challenge a:hover img[width] { transform: translateY(-4px) }
+}
+@media (min-width:761px) and (max-width:1050px) {
+  :root { font-size: 13px; --gutter: 24px }
+  .candidates strong { font-size: 1.35rem }
+  .candidates a::after { left: 2% }
+  .collection { grid-template-columns: repeat(4,1fr) }
+}
+@media (max-width:760px) {
+  .game-nav { min-height: 65px; font-size: 13px }
+  .game-nav a:nth-child(n+2):nth-child(-n+4) { display: none }
+  .game-nav .start { padding: .65rem .7rem }
+  .game-nav .brand { width: 28% }
+  .riddle { padding-top: 1rem }
+  .riddle::before,.riddle::after { background-size: auto 95%; width: 10%; background-position: 60% center }
+  .riddle h1 { font-size: clamp(20px,5.6vw,27px); max-width: 82%; min-height: 4.4em; display: grid; align-content: center }
+  .riddle p, .round-title span, .notebook header p { font-size: 14px }
+  .riddle nav a { width: 38px }
+  .round-title { padding-block: .9rem 0 }
+  .round-title h2 { font-size: 18px }
+  .candidates { display: block; text-align: start }
+  .candidates a { display: grid; grid-template-columns: 31% 1fr 18px; column-gap: .8rem; align-items: center; padding: .5rem 0 }
+  .candidates a + a { border-top: 1px solid var(--line) }
+  .candidates a + a::before { display: none }
+  .candidates a::after { position: static; grid-area: 1/3/3; font-size: 17px }
+  .candidates img { grid-row: 1/3 }
+  .candidates strong { font-size: clamp(16px,4.5vw,22px); align-self: end }
+  .candidates span { display: block; color: var(--rust); font-size: 14px; align-self: start; margin-top: .35rem }
+  .challenge small { margin: .45rem 0 .85rem }
+  .help { font-size: 16px; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap }
+  .help summary { min-width: 0; padding: .65rem 1.25rem }
+  .help details[open] { width: 100% }
+  .help > a { position: static; padding-block: .7rem }
+  .discovery header { padding-block: .9rem }
+  .discovery header h1 { font-size: 17px }
+  .discovery header a { font-size: 14px; padding: .6rem 1rem }
+  .discovery-body { display: block; padding-block: 1rem }
+  .discovery figure { width: min(61%,240px); margin: auto }
+  .discovery figcaption { margin: .25rem -2rem }
+  .discovery h2, .notebook h1, .round-list h1 { font-size: 26px }
+  .discovery h3 { font-size: 18px; margin: .25rem 0 .55rem }
+  .discovery p, .discovery .explanation { font-size: 16px; line-height: 1.7 }
+  .discovery .explanation { margin: .75rem 0 1rem }
+  .reference,.again { font-size: 14px; padding-block: .8rem }
+  .continue { gap: .55rem; font-size: 15px; flex-wrap: wrap }
+  .notebook .continue a { padding: .65rem }
+  .collection { grid-template-columns: repeat(3,1fr); font-size: 13px; gap: 1rem .6rem }
+  .round-list a { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; font-size: 15px }
+  .round-list strong { font-size: 18px; width: auto }
+  .round-list span { grid-area: 2/2 }
+}
