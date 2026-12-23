@@ -484,8 +484,8 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
   inset-block: 0;
   width: 25%;
   z-index: -1;
-  background: url(../assets/images/directory/profile.svg) left center/contain no-repeat;
-  opacity: .6;
+  background: url(../assets/images/directory/profile.svg) left center / contain no-repeat;
+  filter: hue-rotate(130deg) brightness(.32);
 }
 .postcards::before { left: 0 }
 .postcards::after { right: 0; transform: scaleX(-1) }
@@ -729,7 +729,13 @@ html:has(dialog[open]) { overflow: hidden }
   .document button { padding: 10px 0; gap: 12px }
   .case-tabs button { font-size: 16px }
   .postcards { min-height: 383px }
-  .postcards::before, .postcards::after { width: 19%; bottom: 48% }
+  .postcards::before, .postcards::after {
+    width: 19%;
+    height: 12.5rem;
+    background-position: right top;
+    background-size: cover;
+    mask-image: linear-gradient(black 80%, transparent);
+  }
   .postcards h2 { font-size: min(8.6vw,36px); margin: 42px 0 32px }
   .prints img { width: 74px; height: 86px; border-width: 4px }
   .prints img + img { margin-right: -12px }
