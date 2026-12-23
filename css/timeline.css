@@ -1,0 +1,99 @@
+.era-nav,.era-footer .wrap,.era-heading,.era-rail .wrap{display:flex;align-items:center;justify-content:space-between}
+.era-nav{padding-block:1rem;font-weight:600}
+.compare-link,.era-footer,.era-rail,.result{background:var(--green);color:var(--paper)}
+.compare-link{padding:.65rem 1.65rem}
+.era-nav a:hover,.era-footer a:hover{text-decoration:underline}
+main{background:#f4efdf}
+.era-heading{padding-block:1.2rem;border-bottom:1px solid var(--line)}
+.era-heading>*{flex:1}
+.era-heading span:before{content:"";display:inline-block;background:var(--rust);width:.6rem;height:.6rem;border-radius:50%;margin-left:.65rem}
+.era-heading h1,.era h2,.portrait-link strong,.year-story h2,#compare h2{font:750 2.7rem/1.45 Alexandria,sans-serif;text-align:center}
+.era-heading output{font:1.3rem "IBM Plex Mono",monospace;white-space:pre}
+.stage{position:relative;text-align:center;padding-block:1rem}
+.pair{display:grid;grid-template-columns:34% 30% 34%;justify-content:space-between;align-items:start}
+.portrait-link img{aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 105%);transition:transform .35s}
+.portrait-link:hover img{transform:translateY(-5px)}
+.portrait-link strong,.era h2{display:block;font-size:2rem}
+.portrait-link span,.accounts span,.accounts a,.year-story>.under{color:var(--rust)}
+.era .dial{grid-area:1/2;width:100%;margin-top:1rem;isolation:isolate;color:var(--gold);font-weight:600}
+.era .dial:after{background:var(--green);inset:14%;z-index:-1}
+.era .dial strong{font-size:5rem;color:var(--paper)}
+.era .dial u{color:inherit;text-underline-offset:.4rem}
+.era h2{margin:-5.5rem auto 1.6rem;width:36%;font-size:1.75rem}
+.era small,#compare small{color:var(--muted);display:block;margin-top:1rem}
+.stage button{position:absolute;bottom:1.3rem;background:var(--green);color:var(--gold);width:3.4rem;aspect-ratio:1;border-radius:50%;text-align:center;z-index:2}
+[data-move="-1"]{right:0}
+[data-move="1"]{left:0}
+.era-rail{padding:1rem 0}
+.era-rail a{flex:1;text-align:center;position:relative;font:700 1.5rem Alexandria,sans-serif}
+.era-rail span{display:block;font:400 1rem Readex;margin-bottom:2rem}
+.era-rail a:before,.era-rail a:after{content:"";position:absolute;top:2.3rem;background:currentColor}
+.era-rail a:before{height:1px;inset-inline:0;opacity:.55}
+.era-rail a:first-child:before{right:50%}
+.era-rail a:last-child:before{left:50%}
+.era-rail a:after{width:.65rem;height:.65rem;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+.era-rail a:is(:hover,[aria-current]){color:var(--gold)}
+.era-rail a[aria-current]:after{outline:1px solid;outline-offset:3px;scale:1.35;transform-origin:left}
+.year-story,#compare{text-align:center;padding-block:4rem}
+.year-story>p,#compare>p{max-width:43rem;margin:1rem auto 2rem;font-size:1.45rem}
+.accounts{display:grid;grid-template-columns:1fr 1fr;gap:4rem;text-align:start;margin-bottom:2rem}
+.accounts article,#compare{border-top:1px solid var(--line)}
+.accounts article{padding:1.5rem;scroll-margin:3rem}
+.accounts article:target{background:var(--paper);border-color:var(--rust)}
+.accounts h3,.result h3{font-size:2rem;margin-block:.75rem}
+.accounts a,.result a{display:inline-block;margin:1rem 0 0 1.25rem;text-decoration:underline;text-underline-offset:.35rem}
+.choices{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.choices button{text-align:center;border-bottom:1px solid var(--line);font-weight:600;padding:.5rem;font-size:1.1rem}
+.choices img{aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;border-radius:50%;margin-bottom:.5rem}
+.choices button[aria-pressed=true]{border-color:var(--rust);color:var(--rust);background:#ebdfc6}
+.choices button[aria-pressed=true] img{outline:2px solid}
+.result,.era-footer{padding-block:1.75rem}
+.result{margin-top:1rem;padding-inline:1rem}
+.result a{color:var(--gold)}
+#compare .under{margin-top:1.4rem}
+@media(prefers-reduced-motion:no-preference){
+.era:not([hidden]),.result:not([hidden]){animation:reveal .35s ease-out}
+}
+@media(max-width:760px){
+.era-nav>a:not(.brand,.compare-link){display:none}
+.era-heading{flex-wrap:wrap;padding-block:1rem 0;border:0}
+.era-heading h1{order:3;flex-basis:100%;font-size:2rem;border-top:1px solid var(--line);margin-top:.6rem;padding-top:.6rem}
+.era-heading span{flex:2}
+.era-heading output,.era-heading span{font-size:.95rem}
+.stage{padding-top:0}
+.pair{grid-template-columns:49% 49%}
+.era .dial{grid-area:1/1/2/3;width:min(54vw,225px);margin:.25rem auto}
+.era .dial strong{font-size:clamp(35px,10vw,44px)}
+.era .dial span,.era .dial u{font-size:12px}
+.stage button{top:min(27vw,112px);bottom:auto;transform:translateY(-50%);width:44px}
+.portrait-link strong{font-size:clamp(14px,4vw,19px)}
+.portrait-link span,.era small,#compare small{font-size:13px}
+.era h2{margin:1rem auto 0;width:auto;font-size:1.25rem}
+.era-rail .wrap{width:98%}
+.era-rail a{font-size:14px}
+.era-rail span{font-size:11px;margin-bottom:28px}
+.era-rail a:before,.era-rail a:after{top:28px}
+.accounts{grid-template-columns:1fr;gap:1rem}
+.accounts article{padding:1rem 0}
+.year-story,#compare{padding-block:2rem}
+.year-story h2,#compare h2{font-size:1.9rem}
+.year-story>p,#compare>p,.accounts h3,.result h3{font-size:1.2rem}
+.choices{grid-template-columns:repeat(3,1fr);gap:.4rem}
+.choices button,.era-footer{font-size:13px}
+.era-footer .wrap{flex-wrap:wrap;gap:1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.portrait-link img{transition:none}}
+.choices button { display:flex; flex-direction:column; align-items:center }
+.choices img { flex:none }
+@media(min-width:761px){
+  .era h2 { min-height:4.6rem; display:grid; place-items:center; margin-bottom:0 }
+}
+@media(min-width:761px) and (max-width:1050px){
+  :root { font-size:13px; --gutter:24px }
+  .era .dial strong { font-size:4rem }
+  .era .dial span,.era .dial u { font-size:12px }
+  .era h2 { font-size:1.4rem }
+  .portrait-link strong { font-size:1.5rem }
+  .stage button { bottom:.5rem }
+  .choices { grid-template-columns:repeat(4,1fr) }
+}
