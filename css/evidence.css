@@ -1,0 +1,122 @@
+/* Evidence room navigation */
+.research-room { background: var(--cream) }
+.research-nav, #files { display: flex; align-items: center; justify-content: space-between; font-size: 1.1rem; font-weight: 600 }
+.research-nav { min-height: 5.6rem }
+.research-nav h1 { font: 750 1.65rem Alexandria,sans-serif; color: var(--rust) }
+.research-room a:hover { text-decoration: underline; text-underline-offset: .3em }
+#files { justify-content: center; background: var(--green); color: var(--paper) }
+.file-tab { width: min(30%,26rem); text-align: center; padding: 1.7rem .25rem; border-top: .38rem solid transparent; font-size: 1.35rem }
+.file-tab[aria-current] { color: var(--gold); border-color: currentColor }
+.file-tab.finished::after { content: " ✓"; color: var(--gold) }
+
+/* Document and magnifier */
+.investigation { background: #e7dacc url(../assets/images/desk.webp) left center / cover no-repeat }
+.workbench { display: grid; grid-template-columns: 46% 48%; justify-content: space-between; align-items: center; min-height: 45rem; padding-block: 1.7rem }
+.workbench figure { grid-area: 1/2; text-align: center; width: 100% }
+.artifact {
+  display: block;
+  position: relative;
+  margin: auto;
+  width: 68%;
+  aspect-ratio: .74;
+  overflow: hidden;
+  border: .8rem solid #fffbef;
+  box-shadow: 0 .45rem 1.4rem #33221745;
+  background: #fffbef;
+  transform: rotate(4deg);
+  cursor: zoom-in;
+}
+.artifact img { height: 100%; object-fit: contain }
+.artifact::after {
+  content: "＋";
+  position: absolute;
+  bottom: 3%;
+  left: 4%;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--gold);
+  width: 44px;
+  line-height: 44px;
+  text-align: center;
+}
+.workbench figcaption { display: inline-block; position: relative; padding: .45rem 1.25rem; margin-top: .55rem; background: var(--paper); font-size: 1rem }
+.workbench:has(section:not([hidden]):not(:first-of-type)) .artifact { transform: none }
+.team-record .artifact { aspect-ratio: .85; transform: rotate(-3deg) }
+.workbench section { grid-column: 1; padding-block: .5rem; outline: none; box-shadow: none }
+.workbench .stage-label, .workbench section a:not(.advance), .workbench h3 { color: #922e18; font-weight: 600 }
+.workbench section a:not(.advance) { display: inline-block; padding-block: .5rem; font-size: 1.08rem; text-decoration: underline; text-underline-offset: .3em }
+.workbench section a.back { display: block; text-align: center; margin-top: .5rem }
+.workbench h2,.findings h2 { font: 750 2.65rem/1.45 Alexandria,sans-serif; margin: 1rem 0 }
+.workbench section:first-of-type h2 { font-size: 3.5rem }
+.workbench section:first-of-type > p:not(.stage-label) { font-weight: 500; margin: 2.5rem 0 4rem; font-size: 1.55rem }
+.workbench h3 { font-size: 1.35rem; margin: 1rem 0 .35rem }
+.workbench p { line-height: 1.7 }
+.workbench .advance { display: block; text-align: center; background: var(--green); color: var(--paper); padding: .92rem 1rem; margin-top: 1rem; font-weight: 600 }
+.workbench .advance:hover { background: #154b41 }
+.citation + .citation { border-top: 1px solid #775f475c }
+.clues { margin-block: 1rem; border-top: 1px solid #775f475c }
+.clues details { border-bottom: 1px solid #775f475c }
+.clues summary { padding: .7rem .35rem; cursor: pointer; font-weight: 600; list-style: none }
+.clues summary::-webkit-details-marker { display: none }
+.clues summary::after { content: "＋"; float: left }
+.clues details[open] summary { color: #922e18 }
+.clues details[open] summary::after { content: "−" }
+.clues details p { font-size: 1.12rem; padding: 0 .35rem .75rem }
+.findings { padding-block: 3rem }
+.findings a { display: flex; gap: 2rem; align-items: center; padding-block: 1rem; border-top: 1px solid var(--line) }
+.findings p { margin-bottom: 2rem }
+.findings strong { width: 22% }
+.findings span { flex: 1 }
+.findings img { width: 6rem; height: 7rem }
+@media (prefers-reduced-motion:no-preference) {
+  .artifact, .artifact img { transition: transform .38s ease-out }
+  .workbench section:not([hidden]) { animation: reveal .3s ease-out }
+}
+@media(min-width:761px) and (max-width:1040px){
+  :root { font-size: 13px; --gutter: 26px }
+  .research-nav { font-size: 1rem }
+  .workbench { grid-template-columns: 49% 46% }
+  .artifact { width: 82% }
+}
+@media(max-width:760px){
+  .research-nav { min-height: 65px; font-size: 13px }
+  .research-nav h1 { font-size: 16px }
+  .research-nav a:not(.brand):not([href="library.html"]) { display: none }
+  .investigation { background: var(--cream) }
+  .workbench { display: flex; flex-direction: column; width: 100%; max-width: none; padding: 0; min-height: auto }
+  .workbench figure { background: url(../assets/images/desk.webp) left center / cover; padding-top: 1rem; margin-bottom: 1.5rem }
+  .workbench .artifact { width: min(47vw,225px); border-width: 6px }
+  .artifact::after { width: 34px; line-height: 34px; font-size: 17px }
+  .workbench figcaption { font-size: 12px; margin-block: 0 -1rem; padding: .4rem .85rem; transform: translateY(.6rem) }
+  .workbench section { width: min(100% - 2 * var(--gutter),520px); font-size: 16px; padding: .45rem 0 1rem }
+  .workbench .stage-label { font-size: 14px }
+  .workbench h2,.workbench section:first-of-type h2,.findings h2 { font-size: 25px; margin: .65rem 0 }
+  .workbench h3 { font-size: 17px }
+  .workbench section:first-of-type > p:not(.stage-label) { margin: 1rem 0 1.6rem; font-size: 17px }
+  .workbench section a:not(.advance), .clues details p { font-size: 15px }
+  .workbench .advance { padding: .8rem .3rem }
+  .file-tab { width: 33.33%; font-size: clamp(12px,3.5vw,16px); padding: 1.3rem 0 }
+  .findings a { font-size: 14px; gap: .6rem }
+  .findings img { width: 16%; height: 5rem }
+}
+@media(scripting:none){
+  .workbench { display: block }
+  .workbench section { margin: auto }
+  .workbench figure { max-width: 420px; margin: auto }
+}
+
+/* A transcription, kept separate from the archival portrait */
+.extract { display: none; background: #fff9ed; padding: 2rem; text-align: start; max-width: 29rem; margin: auto; border-block: 1px solid var(--etched) }
+.extract blockquote { margin: 1.25rem 0 0; font-size: 1.65rem; line-height: 2; font-weight: 500 }
+.extract .highlight { background: var(--gold); box-decoration-break: clone }
+.team-record:has(#team-inspect:not([hidden])) .extract { display: block }
+.team-record:has(#team-inspect:not([hidden])) :is(.artifact,figcaption) { display: none }
+@media(max-width:760px){
+  .extract { width: 84%; padding: 1rem; margin-bottom: 1rem }
+  .extract h3 { margin: .25rem 0 }
+  .extract small { font-size: 13px }
+  .extract blockquote { font-size: 17px; line-height: 1.7; margin-top: .45rem }
+}
+@media(min-width:761px) and (max-width:1040px){
+  .investigation { background-image: linear-gradient(to right,transparent 40%,#e9dece 51%),url(../assets/images/desk.webp) }
+}
