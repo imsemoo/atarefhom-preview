@@ -6,7 +6,7 @@
   <title>أتعرفهم | متحف رقمي لأعلام المسلمين</title>
   <meta name="description" content="اكتشف حكايات أعلام المسلمين من خلال صورهم ومدنهم ومخطوطاتهم وشواهد من حياتهم">
   <meta name="theme-color" content="#fbf2e5">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <script defer src="vendor/embla/embla-carousel.umd.js"></script>
   <script defer src="js/main.js?v=8"></script>
 </head>
@@ -85,6 +85,16 @@
           <h2 id="faces-title">وجوه وحكايات</h2>
           <a href="people.html" class="outline">كل الأعلام　←</a>
         </header>
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <defs>
+            <filter id="portrait-paper" color-interpolation-filters="sRGB">
+              <!-- Key the warm paper separately from neutral portrait highlights -->
+              <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -4 0 3.70 0" result="ink"/>
+              <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -22 0 22 1.35 0"/>
+              <feComposite in2="ink" operator="over"/>
+            </filter>
+          </defs>
+        </svg>
         <div class="portrait-gallery">
           <div class="slide-window">
             <div class="slide-track">
