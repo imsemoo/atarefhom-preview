@@ -72,6 +72,7 @@ function childrenOf(group, selector) {
 
 function showPanel(group, index) {
   const panels = childrenOf(group, '[data-panel]');
+  if (group.closest('#books')) closeMoon();
   if (group.id === 'timeline') {
     const previous = group.querySelector('.station:not([hidden]) .dial');
     group.style.setProperty('--previous-angle', previous.style.getPropertyValue('--angle'));
@@ -184,11 +185,7 @@ document.addEventListener('click', event => {
   const trigger = event.target.closest('[data-open]');
   if (trigger) {
     const dialog = document.getElementById(trigger.dataset.open);
-    const previousFilm = trigger.closest('.film');
-    if (previousFilm) previousFilm.close();
     dialog.showModal();
-    const film = dialog.querySelector('video');
-    if (film) film.play().catch(() => film.focus());
     dialog.scrollTop = 0;
   }
   const link = event.target.closest('dialog a[href^="#"]');
@@ -205,9 +202,67 @@ document.addEventListener('click', event => {
   }
 });
 
+// Only the selected film can play. Keep the screen in place between choices.
+const stage = document.querySelector('.film-stage');
+const moon = document.querySelector('#moon-film');
+const moonToggle = document.querySelector('[data-moon]');
+
+function closeMoon() {
+  moon.querySelector('video').pause();
+  moon.hidden = true;
+  moon.previousElementSibling.hidden = false;
+  moonToggle.setAttribute('aria-expanded', 'false');
+}
+
+function playInline(video) {
+  document.querySelectorAll('video').forEach(other => {
+    if (other !== video) other.pause();
+  });
+  video.hidden = false;
+  video.focus({preventScroll:true});
+  video.play().catch(() => video.focus({preventScroll:true}));
+}
+
+moonToggle.addEventListener('click', () => {
+  if (!moon.hidden) return closeMoon();
+  moon.previousElementSibling.hidden = true;
+  moon.hidden = false;
+  moonToggle.setAttribute('aria-expanded', 'true');
+  playInline(moon.querySelector('video'));
+  if (phone.matches) moon.scrollIntoView({block:'center'});
+});
+
+document.querySelector('.cinema').addEventListener('click', event => {
+  const button = event.target.closest('[data-select],[data-play]');
+  if (!button) return;
+  const film = button.dataset.select ? document.getElementById(button.dataset.select) : button.closest('.film');
+  stage.querySelectorAll('.film').forEach(item => item.hidden = item !== film);
+  document.querySelectorAll('.program button').forEach(item => {
+    item.setAttribute('aria-pressed', item.dataset.select === film.id);
+  });
+  film.querySelector('[data-play]').hidden = true;
+  playInline(film.querySelector('video'));
+  const screen = film.querySelector('.screen');
+  const bounds = screen.getBoundingClientRect();
+  if (bounds.top < 0 || bounds.bottom > innerHeight) screen.scrollIntoView({block:'center'});
+});
+
+document.querySelectorAll('video').forEach(video => {
+  video.addEventListener('play', () => {
+    document.querySelectorAll('video').forEach(other => {
+      if (other !== video) other.pause();
+    });
+  });
+  video.addEventListener('ended', () => {
+    if (video.closest('#moon-film')) return closeMoon();
+    video.hidden = true;
+    video.previousElementSibling.hidden = false;
+  });
+});
+
 document.querySelectorAll('.film').forEach(dialog => {
   const video = dialog.querySelector('video');
-  dialog.addEventListener('close', () => video.pause());
+  dialog.querySelector('.film-path').addEventListener('click', () => video.pause());
   const lines = dialog.querySelectorAll('details span');
   const caption = dialog.querySelector('.film-caption');
   if (!caption) return;

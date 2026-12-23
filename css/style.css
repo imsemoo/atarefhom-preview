@@ -187,41 +187,68 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .field-more { display: flex; justify-content: space-between; color: var(--ink); padding: 1.25rem 0.875rem 0 }
 
 /* Museum cinema */
-.cinema { background: #101e1b; color: var(--paper); padding: 3rem 0 4rem }
-.cinema header, .film-path { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
-.cinema header { border-bottom: 1px solid var(--line); padding-bottom: 1.7rem; margin-bottom: 2rem }
-.cinema header span, .cinema small { color: var(--gold); font-size: 1rem }
-.film-program { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem }
-.film-program button { min-width: 0 }
-.film-frame { display: block; position: relative; overflow: hidden; margin-bottom: .9rem }
-.film-frame img { aspect-ratio: 16/9; transition: scale .45s ease-out }
-.film-frame bdi { position: absolute; right: 6%; bottom: 9%; padding: .2em .7em; font-size: clamp(12px,1.1vw,16px); background: #102721; color: white }
-.film-frame::after { content: ""; position: absolute; right: 21%; bottom: 7%; width: 10%; aspect-ratio: 1; border-radius: 50%; background: #b63720 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M7 4L21 12L7 20Z'/%3E%3C/svg%3E") center/48% no-repeat; transition: scale .25s }
-.film-program [data-open="film-school"] .film-frame::after { background-color: #203cab }
-.film-program [data-open="film-light"] .film-frame::after { background-color: #946423 }
-.film-program [data-open="film-crank"] .film-frame::after { background-color: #a34c27 }
-.film-program button:is(:hover,:focus-visible) .film-frame::after { scale: 1.1 }
-.film-program small, .film-program strong { display: none }
-.film-program button:is(:hover,:focus-visible) { opacity: 1; color: var(--gold) }
-@media (prefers-reduced-motion: no-preference) {
-  .film-program button:is(:hover,:focus-visible) img { scale: 1.018 }
+.cinema { background: #0c302b; color: #fff4df; padding: 3rem 0 4rem }
+.cinema header, .film-path, .program button { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+.cinema header { margin-bottom: 2.4rem; gap: 2rem }
+.cinema header span, .program small { color: var(--gold); font-size: 1rem }
+.projection { flex: 1; height: 2.6rem; background: repeating-linear-gradient(0deg,#deb775aa 0 1px,transparent 1px 5px); clip-path: polygon(0 45%,100% 0,100% 100%,0 55%) }
+.screening-room { display:grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items:start; direction:ltr }
+.screening-room > * { direction:rtl; min-width:0 }
+.screen, .screen button, .screen video, #moon-film video { position: relative; display:block; width:100%; aspect-ratio:16/9; background:#061711 }
+.screen button span { position:absolute; right:5%; bottom:9%; background:#102d29; color:white; display:flex; align-items:center; gap:.8rem; padding:.55rem 1rem; font-size:1.05rem }
+.screen button span:after, .program [aria-pressed=true] bdi:before { content:""; border-block:.35em solid transparent; border-left:.58em solid var(--gold) }
+.screen button:hover { opacity:1 }
+.screen button:hover span { background:#a7371b }
+.program { display:grid; aspect-ratio: .89; grid-template-rows:repeat(4,1fr) }
+.program button { border-block-start:1px solid #d2b78150; position:relative; text-align:right; padding:.75rem 0 }
+.program button:last-child { border-bottom:1px solid #d2b78150 }
+.program img { width:22%; aspect-ratio:1.15; object-fit:cover; filter:grayscale(1); transition:filter .3s }
+.program span { flex:1 }
+.program strong { display:block; font-size:1.36rem; line-height:1.5 }
+.program small, .program bdi { font-size:.88rem }
+.program bdi { display:flex; gap:.4rem; align-items:center }
+.program button[aria-pressed=true] { color:var(--gold); border-top-color:currentColor }
+.program [aria-pressed=true] img,.program button:hover img { filter:none }
+.program [aria-pressed=true]:before { content:""; position:absolute; right:-1rem; height:45%; width:3px; background:var(--gold) }
+.film .synopsis,.film .film-caption { margin:1rem 0 .45rem; font-size:1.15rem }
+.film:has(video:not([hidden])) .synopsis { display:none }
+.film-caption { display:none }
+.film:has(video:not([hidden])) .film-caption { display:block }
+@media (min-width:761px) {
+  .film:not([hidden]) { display:grid; grid-template-columns:1fr auto; column-gap:1.25rem }
+  .film .screen,.film .synopsis,.film .film-caption,.film-path,.film small { grid-column:1/-1 }
+  .film details[open] { grid-column:1/-1 }
+  .film small { margin-bottom:.6rem }
 }
-.film small { display: block; margin: .8rem 0; color: #625c4c }
-.film-caption { display: none }
-.film-path { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; font-size: .95rem }
-.film-path button:last-child { color: var(--rust); font-weight: 700 }
-@media (max-width: 760px) {
-  .cinema { padding: 2rem 0 }
-  .cinema header { margin-bottom: 1.3rem; padding-bottom: 1rem }
-  .cinema h2 { font-size: min(6.6vw,30px) }
-  .cinema header span, .cinema small, .film-path { font-size: 13px }
-  .film-program { grid-template-columns: 1fr; gap: 1.5rem }
-  .film-frame { margin-bottom: .5rem }
-  .film-frame bdi { font-size: 11px; bottom: 8% }
-  .film.popup { width: 96%; padding-inline: 10px }
-  .film .film-caption { display: block; min-height: 3.5em; font-size: 17px; font-weight: 600; margin: .4rem 0 }
-  .film-path > * { min-height: 44px; display: inline-flex; align-items: center }
+.film small { color:#c6c8b9; font-size:.85rem }
+.film details { font-size:1rem; padding:.4rem 0 }
+.film details p { padding:.6rem 0 }
+.film summary { color:var(--gold) }
+.film-path { border-top:1px solid var(--line); padding-top:1rem; margin-top:.6rem; font-size:1rem }
+.film-path button:last-child { color:var(--gold) }
+#moon-film { width:54%; align-self:center; z-index:1; font-size:1rem }
+#moon-film summary { cursor:pointer; color:var(--gold) }
+@media (max-width:760px) {
+  .cinema { padding:2rem 0 }
+  .cinema header { margin-bottom:1.4rem; gap:.75rem }
+  .cinema header span { font-size:12px }
+  .cinema h2 { font-size:min(6.6vw,30px) }
+  .screening-room { display:flex; flex-direction:column; gap:0 }
+  .film-stage, .film:not([hidden]) { display:contents }
+  .screening-room .film > *, .program, #moon-film { width:100% }
+  .program { order:2; aspect-ratio:auto; margin:1rem 0 }
+  .film small,.film details,.film-path { order:3 }
+  .film .film-caption,.film .synopsis { font-size:15px; min-height:3em; margin:.75rem 0 0 }
+  .program button { gap:12px; padding:10px 0 }
+  .program strong { font-size:17px }
+  .program small,.program bdi { font-size:12px }
+  .program img { width:65px }
+  .program [aria-pressed=true]:before { right:-9px }
+  .screen button span { font-size:12px; padding:6px 10px }
+  .film-path { font-size:14px }
+  #moon-film { margin:24px 0 }
 }
+
 
 /* Education exhibition */
 .school { color: white; background: #1836a0; min-height: 44.625rem; position: relative }
@@ -282,7 +309,6 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .film-link { display: flex; align-items: center; gap: .65rem; min-height: 44px; color: var(--gold); font-size: .94rem; font-weight: 500 }
 .film-link::before { content: ""; border-block: .38rem solid transparent; border-left: .62rem solid currentColor }
 .film-link bdi { font-size: .82em }
-.film video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--green); max-height: 60dvh }
 .film summary { cursor: pointer }
 @media (min-width: 761px) { .film-link { margin-top: .8rem } }
 .book-notes .pill { background: #fcf3df; flex: 1 }

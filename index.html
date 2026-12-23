@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#fbf2e5">
   <link rel="stylesheet" href="css/style.css?v=7">
   <script defer src="vendor/embla/embla-carousel.umd.js"></script>
-  <script defer src="js/main.js?v=6"></script>
+  <script defer src="js/main.js?v=7"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">تخط إلى المحتوى</a>
@@ -298,28 +298,80 @@
 
     <section class="cinema" id="cinema" aria-labelledby="cinema-title">
       <div class="wrap">
-        <header><h2 id="cinema-title">سينما المتحف</h2><span>أفلام قصيرة بصوت عربي</span></header>
-        <div class="film-program">
-          <button data-open="film-rescue" aria-label="شاهد من يقود الإسعاف">
-            <span class="film-frame"><img loading="lazy" src="assets/video/rescue-cover.webp?v=7" alt=""><bdi>00:18</bdi></span>
-            <small>وجوه وحكايات</small>
-            <strong>من يقود الإسعاف</strong>
-          </button>
-          <button data-open="film-school" aria-label="شاهد من يدفع أجر الدرس">
-            <span class="film-frame"><img loading="lazy" src="assets/video/school-cover.webp?v=7" alt=""><bdi>00:18</bdi></span>
-            <small>معرض التعليم</small>
-            <strong>من يدفع أجر الدرس</strong>
-          </button>
-          <button data-open="film-light" aria-label="شاهد لماذا تنقلب الصورة">
-            <span class="film-frame"><img loading="lazy" src="assets/video/light-cover.webp?v=7" alt=""><bdi>00:18</bdi></span>
-            <small>جناح العلوم</small>
-            <strong>لماذا تنقلب الصورة</strong>
-          </button>
-          <button data-open="film-crank" aria-label="شاهد من الدوران إلى التردد">
-            <span class="film-frame"><img loading="lazy" src="assets/video/crank-cover.webp?v=7" alt=""><bdi>00:18</bdi></span>
-            <small>جناح الهندسة</small>
-            <strong>من الدوران إلى التردد</strong>
-          </button>
+        <header><h2 id="cinema-title">سينما المتحف</h2><span class="projection" aria-hidden="true"></span><span>برنامج الأفلام القصيرة</span></header>
+        <div class="screening-room">
+          <div class="film-stage">
+            <article id="film-rescue" class="film">
+              <div class="screen">
+                <button data-play aria-label="تشغيل من يقود الإسعاف"><img loading="lazy" src="assets/video/rescue-cover.webp?v=7" alt=""><span>شاهد الفيلم</span></button>
+                <video hidden controls playsinline preload="none" aria-label="من يقود الإسعاف" poster="assets/video/rescue-cover.webp?v=7" src="assets/video/rescue.mp4?v=6"></video>
+              </div>
+              <p class="synopsis">من غرفة صغيرة في كراتشي إلى خدمة إسعاف يقودها متطوعون</p>
+              <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
+              <details><summary>مصادر المشاهد</summary><a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Edhi_Foundation_Pakistan.jpg">إذاعة صوت أمريكا 2015</a> و<a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Pakistan_International_Airlines_Flight_661_crash_Edhi.jpg">واجد حسين شاه 2016</a><p>صورتان لاحقتان لسيارات المؤسسة ولا تظهر فيهما السيارة الأولى</p></details>
+              <p class="film-caption"></p>
+              <details><summary>اقرأ نص الفيلم</summary><p><span data-time="0.24">ماذا لو كان سائق الإسعاف هو مؤسسها</span><br><span data-time="3.92">في كراتشي حول عبد الستار إيدهي</span><br><span data-time="6.64">غرفة صغيرة إلى مستوصف</span><br><span data-time="9.24">وحين احتاج المرضى إلى من ينقلهم</span><br><span data-time="11.60">اشترى سيارة إسعاف وقادها بنفسه</span><br><span data-time="14.76">ثم انضم إليه متطوعون</span></p></details>
+              <div class="film-path"><button data-open="story-edhi">حكاية إيدهي　←</button><button data-select="film-school">الفيلم التالي　←</button></div>
+            </article>
+            <article id="film-school" class="film" hidden>
+              <div class="screen">
+                <button data-play aria-label="تشغيل من يدفع أجر الدرس"><img loading="lazy" src="assets/video/school-cover.webp?v=7" alt=""><span>شاهد الفيلم</span></button>
+                <video hidden controls playsinline preload="none" aria-label="من يدفع أجر الدرس" poster="assets/video/school-cover.webp?v=7" src="assets/video/school.mp4?v=6"></video>
+              </div>
+              <p class="synopsis">إعلان في قسنطينة يفتح باب المدرسة أمام البنات</p>
+              <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
+              <details><summary>مصادر المشاهد</summary><a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_de_Constantine_-_1900.jpg">فناء مدرسة في قسنطينة 1900</a> و<a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Constantine_Pont_Sidi_M%27Cid_1924.jpg">رينيه دوفونسيكا 1924</a><p>صورة المدرسة للأخوين دي يونغ توثق المدينة ولا تثبت مكان الدرس</p><a class="under" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> تسري على صورة الجسر ومعالجتها بالقص والتلوين</details>
+              <p class="film-caption"></p>
+              <details><summary>اقرأ نص الفيلم</summary><p><span data-time="0.24">من يدفع ثمن الدرس إذا عجز الأب عن دفعه</span><br><span data-time="3.31">قسنطينة عام 1931</span><br><span data-time="8.08">دعا ابن باديس الأهالي إلى تعليم أبنائهم</span><br><span data-time="11.44">مصاريف البنين بحسب الاستطاعة</span><br><span data-time="14.00">وأما البنات فيتعلمن كلهن مجانا</span></p></details>
+              <div class="film-path"><a href="#exhibition">اقرأ الشاهد　←</a><button data-select="film-light">الفيلم التالي　←</button></div>
+            </article>
+            <article id="film-light" class="film" hidden>
+              <div class="screen">
+                <button data-play aria-label="تشغيل لماذا تنقلب الصورة"><img loading="lazy" src="assets/video/light-cover.webp?v=7" alt=""><span>شاهد الفيلم</span></button>
+                <video hidden controls playsinline preload="none" aria-label="لماذا تنقلب الصورة" poster="assets/video/light-cover.webp?v=7" src="assets/video/light.mp4?v=6"></video>
+              </div>
+              <p class="synopsis">اتبع شعاع الضوء من رأس السهم إلى أسفل الشاشة</p>
+              <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
+              <details><summary>مصادر المشاهد</summary><a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:1676_Johann_Sturm_-_Camerae_Obscurae_Portatilis.jpg">رسم يوهان شتورم 1676</a><p>رسم تاريخي لحجرة مظلمة محمولة يليه شرح معاصر لمسار الضوء</p></details>
+              <p class="film-caption"></p>
+              <details><summary>اقرأ نص الفيلم</summary><p><span data-time="0.24">كيف تقلب صورة بلا مرآة</span><br><span data-time="3.72">هذا السهم أمام ثقب صغير في غرفة مظلمة</span><br><span data-time="7.44">يمر الضوء من رأس السهم عبر الثقب</span><br><span data-time="10.12">فيصل إلى أسفل الشاشة</span><br><span data-time="11.96">ومن قاعدته إلى أعلاها</span><br><span data-time="14.32">هكذا تنقلب الصورة</span></p></details>
+              <div class="film-path"><a href="#books">اكتشف رسم البيروني　←</a><button data-select="film-crank">الفيلم التالي　←</button></div>
+            </article>
+            <article id="film-crank" class="film" hidden>
+              <div class="screen">
+                <button data-play aria-label="تشغيل من الدوران إلى التردد"><img loading="lazy" src="assets/video/crank-cover.webp?v=7" alt=""><span>شاهد الفيلم</span></button>
+                <video hidden controls playsinline preload="none" aria-label="من الدوران إلى التردد" poster="assets/video/crank-cover.webp?v=7" src="assets/video/crank.mp4?v=6"></video>
+              </div>
+              <p class="synopsis">راقب النقطة الحمراء وهي تحول دوران العجلة إلى حركة مستقيمة</p>
+              <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
+              <details><summary>مصادر المشاهد</summary><a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Bewonderaars_van_stoommachines_komen_naar_Wijchen.webm">N1 في هولندا 2017</a><p>مقتطفات من تصوير المحرك مع القص وتعديل اللون واستبدال الصوت</p><a class="under" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></details>
+              <p class="film-caption"></p>
+              <details><summary>اقرأ نص الفيلم</summary><p><span data-time="0.24">العجلة تدور</span><br><span data-time="1.76">فكيف يتحرك المكبس في خط مستقيم</span><br><span data-time="4.92">تتبع النقطة الحمراء</span><br><span data-time="6.76">يربطها بالمكبس قضيب</span><br><span data-time="8.56">يدفعه في نصف دورة</span><br><span data-time="10.32">ويسحبه في النصف الآخر</span><br><span data-time="12.32">دورة واحدة ورحلة ذهاب وعودة</span></p></details>
+              <div class="film-path"><a href="#fields">استكشف المجالات　←</a><button data-select="film-rescue">الفيلم التالي　←</button></div>
+            </article>
+          </div>
+          <nav class="program" aria-label="اختر فيلما">
+            <button data-select="film-rescue" aria-controls="film-rescue" aria-pressed="true">
+              <img src="assets/images/cover-edhi.webp" loading="lazy" alt="">
+              <span><small>وجوه وحكايات</small><strong>من يقود الإسعاف</strong></span>
+              <bdi>00:18</bdi>
+            </button>
+            <button data-select="film-school" aria-controls="film-school" aria-pressed="false">
+              <img src="assets/images/cover-badis.webp" loading="lazy" alt="">
+              <span><small>معرض التعليم</small><strong>من يدفع أجر الدرس</strong></span>
+              <bdi>00:18</bdi>
+            </button>
+            <button data-select="film-light" aria-controls="film-light" aria-pressed="false">
+              <img src="assets/video/light.webp" loading="lazy" alt="">
+              <span><small>جناح العلوم</small><strong>لماذا تنقلب الصورة</strong></span>
+              <bdi>00:18</bdi>
+            </button>
+            <button data-select="film-crank" aria-controls="film-crank" aria-pressed="false">
+              <img src="assets/video/crank.webp" loading="lazy" alt="">
+              <span><small>جناح الهندسة</small><strong>من الدوران إلى التردد</strong></span>
+              <bdi>00:18</bdi>
+            </button>
+          </nav>
         </div>
       </div>
     </section>
@@ -412,11 +464,18 @@
             <img src="assets/images/moon.webp" alt="أبو الريحان البيروني     التفهيم" loading="lazy">
             <span class="lens" aria-hidden="true"></span>
           </button>
+          <section id="moon-film" hidden>
+            <video controls playsinline preload="none" aria-label="رسم متحرك صامت لأطوار القمر" src="assets/video/moon.mp4"></video>
+    <p>رسم توضيحي معاصر بمقاييس تقريبية</p>
+    <details><summary>اقرأ شرح الفيديو</summary>
+      تضيء الشمس نصف القمر ومع دورانه حول الأرض يتغير الجزء الذي نراه من هذا النصف فيبدو هلالا ثم بدرا ثم يتناقص حتى المحاق
+    </details>
+          </section>
           <div class="book-notes">
             <div data-panel="0">
               <p class="location">أبو الريحان البيروني     التفهيم</p>
               <h3>كيف يتغير وجه القمر</h3>
-              <p class="film-intro">كيف جمع البيروني ليالي شهر كامل في رسم واحد<br>تتبع الخيط الأحمر بين الشمس والقمر<button class="film-link" data-open="moon-film">شاهد حركة القمر <bdi>00:18</bdi></button></p>
+              <p class="film-intro">كيف جمع البيروني ليالي شهر كامل في رسم واحد<br>تتبع الخيط الأحمر بين الشمس والقمر<button class="film-link" data-moon aria-controls="moon-film" aria-expanded="false">شاهد حركة القمر <bdi>00:18</bdi></button></p>
               <div class="actions"><button data-show="1" class="pill">كبر المخطوطة</button><button data-show="3" class="outline">حكاية النسخة</button></div>
               
             </div>
@@ -1075,50 +1134,10 @@
     <div class="viewer" dir="ltr" tabindex="0"><img src="assets/images/canon.webp" alt="ابن سينا     القانون في الطب" loading="lazy" draggable="false"></div>
     <label>التكبير <input type="range" min="100" max="450" step="10" value="150" dir="ltr"> <a href="https://www.nlm.nih.gov/hmd/arabic/E8.html" target="_blank" rel="noopener" class="under">المصدر</a></label>
   </dialog>
-  <dialog id="moon-film" class="popup film" aria-label="أطوار القمر">
-    <form method="dialog"><button aria-label="إغلاق">×</button>كيف يتغير وجه القمر</form>
-    <video controls playsinline preload="none" aria-label="رسم متحرك صامت لأطوار القمر" src="assets/video/moon.mp4"></video>
-    <p>رسم توضيحي معاصر بمقاييس تقريبية</p>
-    <details><summary>اقرأ شرح الفيديو</summary>
-      تضيء الشمس نصف القمر ومع دورانه حول الأرض يتغير الجزء الذي نراه من هذا النصف فيبدو هلالا ثم بدرا ثم يتناقص حتى المحاق
-    </details>
-  </dialog>
-  <dialog id="film-rescue" class="popup film" aria-label="من يقود الإسعاف">
-    <form method="dialog"><button aria-label="إغلاق">×</button>من يقود الإسعاف</form>
-    <video controls playsinline preload="none" aria-label="من يقود الإسعاف" poster="assets/video/rescue-cover.webp?v=7" src="assets/video/rescue.mp4?v=6"></video>
-    <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
-    <details><summary>مصادر المشاهد</summary><a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Edhi_Foundation_Pakistan.jpg">إذاعة صوت أمريكا 2015</a> و<a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Pakistan_International_Airlines_Flight_661_crash_Edhi.jpg">واجد حسين شاه 2016</a><p>صورتان لاحقتان لسيارات المؤسسة ولا تظهر فيهما السيارة الأولى</p></details>
-    <p class="film-caption"></p>
-    <details><summary>اقرأ نص الفيلم</summary><p><span data-time="0.24">ماذا لو كان سائق الإسعاف هو مؤسسها</span><br><span data-time="3.92">في كراتشي حول عبد الستار إيدهي</span><br><span data-time="6.64">غرفة صغيرة إلى مستوصف</span><br><span data-time="9.24">وحين احتاج المرضى إلى من ينقلهم</span><br><span data-time="11.60">اشترى سيارة إسعاف وقادها بنفسه</span><br><span data-time="14.76">ثم انضم إليه متطوعون</span></p></details>
-    <div class="film-path"><button data-open="story-edhi">حكاية إيدهي　←</button><button data-open="film-school">الفيلم التالي　←</button></div>
-  </dialog>
-  <dialog id="film-school" class="popup film" aria-label="من يدفع أجر الدرس">
-    <form method="dialog"><button aria-label="إغلاق">×</button>من يدفع أجر الدرس</form>
-    <video controls playsinline preload="none" aria-label="من يدفع أجر الدرس" poster="assets/video/school-cover.webp?v=7" src="assets/video/school.mp4?v=6"></video>
-    <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
-    <details><summary>مصادر المشاهد</summary><a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Lyc%C3%A9e_de_Constantine_-_1900.jpg">فناء مدرسة في قسنطينة 1900</a> و<a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Constantine_Pont_Sidi_M%27Cid_1924.jpg">رينيه دوفونسيكا 1924</a><p>صورة المدرسة للأخوين دي يونغ توثق المدينة ولا تثبت مكان الدرس</p><a class="under" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> تسري على صورة الجسر ومعالجتها بالقص والتلوين</details>
-    <p class="film-caption"></p>
-    <details><summary>اقرأ نص الفيلم</summary><p><span data-time="0.24">من يدفع ثمن الدرس إذا عجز الأب عن دفعه</span><br><span data-time="3.31">قسنطينة عام 1931</span><br><span data-time="8.08">دعا ابن باديس الأهالي إلى تعليم أبنائهم</span><br><span data-time="11.44">مصاريف البنين بحسب الاستطاعة</span><br><span data-time="14.00">وأما البنات فيتعلمن كلهن مجانا</span></p></details>
-    <div class="film-path"><a href="#exhibition">اقرأ الشاهد　←</a><button data-open="film-light">الفيلم التالي　←</button></div>
-  </dialog>
-  <dialog id="film-light" class="popup film" aria-label="لماذا تنقلب الصورة">
-    <form method="dialog"><button aria-label="إغلاق">×</button>لماذا تنقلب الصورة</form>
-    <video controls playsinline preload="none" aria-label="لماذا تنقلب الصورة" poster="assets/video/light-cover.webp?v=7" src="assets/video/light.mp4?v=6"></video>
-    <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
-    <details><summary>مصادر المشاهد</summary><a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:1676_Johann_Sturm_-_Camerae_Obscurae_Portatilis.jpg">رسم يوهان شتورم 1676</a><p>رسم تاريخي لحجرة مظلمة محمولة يليه شرح معاصر لمسار الضوء</p></details>
-    <p class="film-caption"></p>
-    <details><summary>اقرأ نص الفيلم</summary><p><span data-time="0.24">كيف تقلب صورة بلا مرآة</span><br><span data-time="3.72">هذا السهم أمام ثقب صغير في غرفة مظلمة</span><br><span data-time="7.44">يمر الضوء من رأس السهم عبر الثقب</span><br><span data-time="10.12">فيصل إلى أسفل الشاشة</span><br><span data-time="11.96">ومن قاعدته إلى أعلاها</span><br><span data-time="14.32">هكذا تنقلب الصورة</span></p></details>
-    <div class="film-path"><a href="#books">اكتشف رسم البيروني　←</a><button data-open="film-crank">الفيلم التالي　←</button></div>
-  </dialog>
-  <dialog id="film-crank" class="popup film" aria-label="من الدوران إلى التردد">
-    <form method="dialog"><button aria-label="إغلاق">×</button>من الدوران إلى التردد</form>
-    <video controls playsinline preload="none" aria-label="من الدوران إلى التردد" poster="assets/video/crank-cover.webp?v=7" src="assets/video/crank.mp4?v=6"></video>
-    <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
-    <details><summary>مصادر المشاهد</summary><a class="under" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Bewonderaars_van_stoommachines_komen_naar_Wijchen.webm">N1 في هولندا 2017</a><p>مقتطفات من تصوير المحرك مع القص وتعديل اللون واستبدال الصوت</p><a class="under" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></details>
-    <p class="film-caption"></p>
-    <details><summary>اقرأ نص الفيلم</summary><p><span data-time="0.24">العجلة تدور</span><br><span data-time="1.76">فكيف يتحرك المكبس في خط مستقيم</span><br><span data-time="4.92">تتبع النقطة الحمراء</span><br><span data-time="6.76">يربطها بالمكبس قضيب</span><br><span data-time="8.56">يدفعه في نصف دورة</span><br><span data-time="10.32">ويسحبه في النصف الآخر</span><br><span data-time="12.32">دورة واحدة ورحلة ذهاب وعودة</span></p></details>
-    <div class="film-path"><a href="#fields">استكشف المجالات　←</a><button data-open="film-rescue">الفيلم التالي　←</button></div>
-  </dialog>
+
+
+
+
+
 <dialog class="popup" id="preview-note"><form method="dialog"><button aria-label="إغلاق">×</button>معاينة الرئيسية</form>الصفحات الداخلية قيد التطوير</dialog><script>document.querySelectorAll('a[href="#preview-note"]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); document.getElementById('preview-note').showModal() }))</script></body>
 </html>
-
