@@ -30,3 +30,22 @@ sizeToggle.addEventListener('click', () => {
 });
 window.addEventListener('scroll', updateReading, { passive:true });
 new ResizeObserver(updateReading).observe(reading);
+
+const archiveLink = document.querySelector('.archive-print > a');
+if (archiveLink && window.PhotoSwipe) {
+  archiveLink.addEventListener('click', event => {
+    const image = archiveLink.querySelector('img');
+    if (!image.naturalWidth || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const viewer = new PhotoSwipe({
+      dataSource: [{ src: image.src, width: image.naturalWidth, height: image.naturalHeight, alt: image.alt }],
+      closeTitle: 'إغلاق الصورة',
+      zoomTitle: 'تغيير التكبير',
+      errorMsg: 'تعذر عرض الصورة',
+      maxZoomLevel: 4,
+      secondaryZoomLevel: 2,
+      showHideAnimationType: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'fade'
+    });
+    viewer.init();
+  });
+}

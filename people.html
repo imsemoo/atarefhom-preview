@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/style.css?v=14">
   <script defer src="vendor/photoswipe/dist/umd/photoswipe.umd.min.js"></script>
   <link rel="stylesheet" href="css/people.css?v=3">
-  <script defer src="js/main.js?v=10"></script>
+  <script defer src="js/main.js?v=11"></script>
   <script defer src="js/people.js?v=2"></script>
 </head>
 <body id="top" class="people-page">
@@ -73,10 +73,10 @@
         <span class="biography-question">كيف ينتقل المختبر إلى ورقة صغيرة<small>افتح السيرة　←</small></span>
         <span class="biography-era">من منتصف العشرين إلى اليوم</span>
       </button>
-      <button class="biography" data-open="zoom-moon" data-field="الفلك" data-place="غزنة" data-era="القرن الحادي عشر" data-topics="التفهيم القمر النجوم الكواكب">
+      <button class="biography" data-open="story-biruni" data-field="الفلك" data-place="غزنة" data-era="القرن الحادي عشر" data-topics="التفهيم القمر النجوم الكواكب">
         <img class="biography-photo" src="assets/images/moon.webp" alt="" loading="lazy">
         <span class="biography-name"><strong>أبو الريحان البيروني</strong><small>الفلك　 غزنة</small></span>
-        <span class="biography-question">لمن كتب خمسمئة وثلاثين سؤالا<small>افحص المخطوطة　←</small></span>
+        <span class="biography-question">لمن كتب خمسمئة وثلاثين سؤالا<small>افتح السيرة　←</small></span>
         <span class="biography-era">القرن الحادي عشر</span>
       </button>
       <button class="biography" data-open="story-abed" data-field="الإغاثة" data-place="بنغلاديش" data-era="من منتصف العشرين إلى اليوم" data-topics="براك الصحة بنجلاديش">
@@ -127,16 +127,16 @@
         <span class="biography-question">ماذا كان يمكن أن يتغير بسبعة وعشرين دولارا<small>افتح السيرة　←</small></span>
         <span class="biography-era">من منتصف العشرين إلى اليوم</span>
       </button>
-      <button class="biography" data-open="zoom-canon" data-field="الطب" data-place="همذان" data-era="القرن الحادي عشر" data-topics="القانون بخارى كتب">
+      <button class="biography" data-open="story-sina" data-field="الطب" data-place="همذان" data-era="القرن الحادي عشر" data-topics="القانون بخارى كتب">
         <img class="biography-photo" src="assets/images/canon.webp" alt="" loading="lazy">
         <span class="biography-name"><strong>ابن سينا</strong><small>الطب　 همذان</small></span>
-        <span class="biography-question">كيف وجد طالب شاب طريقه إلى مكتبة الأمير<small>افحص المخطوطة　←</small></span>
+        <span class="biography-question">كيف وجد طالب شاب طريقه إلى مكتبة الأمير<small>افتح السيرة　←</small></span>
         <span class="biography-era">القرن الحادي عشر</span>
       </button>
       <button class="biography" data-open="story-abduh" data-field="التعليم" data-place="مصر" data-era="القرن التاسع عشر ومطلع العشرين" data-topics="القاهرة الأزهر مدارس">
         <img class="biography-photo" src="assets/images/thumb-abduh.webp" alt="" loading="lazy">
         <span class="biography-name"><strong>محمد عبده</strong><small>التعليم　 مصر</small></span>
-        <span class="biography-question">كيف فتحت المدارس أبوابها لمن لا يملك المصروفات<small>افتح السيرة　←</small></span>
+        <span class="biography-question">كيف ظل محمد عبده معلما حتى حين جلس للقضاء<small>افتح السيرة　←</small></span>
         <span class="biography-era">القرن التاسع عشر ومطلع العشرين</span>
       </button>
       <div class="directory-end"><small>صور أرشيفية ومخطوطات ورسوم رمزية بالذكاء الاصطناعي</small><button data-surprise>اختر لي حكاية　←</button><a href="#top">للأعلى　↑</a></div>
@@ -277,6 +277,34 @@
     <p>حياة سندي <bdi dir="ltr">PopTech  ·  CC BY-SA 2.0</bdi></p>
   </dialog>
 
+  <dialog id="story-biruni" aria-label="أبو الريحان البيروني" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/time-moon.webp" alt="رسم من التفهيم" loading="lazy">
+      <div>
+        <p class="location">غزنة　 الفلك</p>
+        <h2>أبو الريحان البيروني</h2>
+        <p>كيف جمع ليالي شهر في رسم واحد</p>
+        <a href="biruni.html" class="pill">اقرأ الحكاية كاملة　←</a>
+        <button type="button" class="under" data-open="zoom-moon">افحص المخطوطة</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-sina" aria-label="ابن سينا" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/time-canon.webp" alt="صفحة من القانون" loading="lazy">
+      <div>
+        <p class="location">همذان　 الطب</p>
+        <h2>ابن سينا</h2>
+        <p>كيف وجد طالب شاب طريقه إلى مكتبة الأمير</p>
+        <a href="sina.html" class="pill">اقرأ الحكاية كاملة　←</a>
+        <button type="button" class="under" data-open="zoom-canon">افحص المخطوطة</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="story-malala" aria-label="وجوه وحكايات" class="popup story-dialog">
     <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
     <div class="story-layout">
@@ -285,7 +313,7 @@
         <p class="location">باكستان     التعليم</p>
         <h2>ملالا يوسفزاي</h2>
         <p>حين غمرت المياه المدارس<br>كيف تعود الفتيات إلى الدراسة</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <a href="malala.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>
@@ -298,7 +326,7 @@
         <p class="location">ليبيا     القيادة</p>
         <h2>عمر المختار</h2>
         <p>كيف انتقل معلم في ليبيا<br>من حلقة الدرس إلى قيادة المقاومة</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <a href="omar.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>
@@ -311,7 +339,7 @@
         <p class="location">مصر     الطب</p>
         <h2>محمد غنيم</h2>
         <p>ماذا حدث في السنوات السبع<br>بين الجراحة وافتتاح مركز الكلى</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <a href="ghoneim.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>
@@ -324,7 +352,7 @@
         <p class="location">بنغلاديش     الإغاثة</p>
         <h2>فضل حسن عابد</h2>
         <p>كيف تبدأ من جديد<br>حين تعود من الحرب بلا بيت</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <a href="abed.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>
@@ -337,7 +365,7 @@
         <p class="location">اليمن     التعليم</p>
         <h2>توكل كرمان</h2>
         <p>ماذا تغير في سبع مدارس<br>في محافظة شبوة</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <a href="karman.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>
@@ -350,7 +378,7 @@
         <p class="location">بنغلاديش     الاقتصاد</p>
         <h2>محمد يونس</h2>
         <p>كيف تحولت تجربة في قرية صغيرة<br>إلى بنك بعد سبع سنوات</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <a href="yunus.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>
@@ -363,7 +391,7 @@
         <p class="location">السعودية     العلوم</p>
         <h2>حياة سندي</h2>
         <p>ما الذي احتاجه أربعة مبتكرين<br>لتخرج أفكارهم من المختبر</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <a href="sindi.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>
@@ -375,8 +403,8 @@
       <div>
         <p class="location">مصر     التعليم</p>
         <h2>محمد عبده</h2>
-        <p>من يدفع مصروفات المدرسة<br>حين تعجز أسرة عن دفعها</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <p>كيف ظل محمد عبده معلما<br>حتى حين جلس للقضاء</p>
+        <a href="abduh.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>
@@ -389,7 +417,7 @@
         <p class="location">باكستان     الإغاثة</p>
         <h2>عبد الستار إيدهي</h2>
         <p>كيف تحولت سيارة في كراتشي<br>إلى شبكة من المتطوعين</p>
-        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+        <a href="edhi.html" class="pill">اقرأ الحكاية كاملة　←</a>
       </div>
     </div>
   </dialog>

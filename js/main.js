@@ -414,6 +414,11 @@ function openReader(selected, trigger, copies) {
     const target = action === 'fit' ? fit : Math.max(fit, slide.currZoomLevel * factor);
     reader.zoomTo(target, reader.getViewportCenterPoint(), reduceMotion.matches ? 0 : 180);
   });
-  reader.on('destroy', () => trigger.focus({ preventScroll: true }));
+  const story = trigger.closest('dialog[open]');
+  story?.close();
+  reader.on('destroy', () => {
+    if (story && !story.open) story.showModal();
+    trigger.focus({ preventScroll: true });
+  });
   reader.init();
 }
