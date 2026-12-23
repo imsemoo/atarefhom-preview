@@ -11,7 +11,8 @@
   <script defer src="vendor/photoswipe/dist/umd/photoswipe.umd.min.js"></script>
   <script defer src="vendor/media-chrome/dist/iife/index.js"></script>
   <script defer src="vendor/embla/embla-carousel.umd.js"></script>
-  <script defer src="js/main.js?v=11"></script>
+  <script defer src="js/reader.js?v=1"></script>
+  <script defer src="js/main.js?v=12"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">تخط إلى المحتوى</a>
@@ -20,7 +21,7 @@
       <a href="#top" class="brand"><img src="assets/images/logo.webp" alt="أتعرفهم" fetchpriority="high"></a>
       <button data-open="explore" class="menu-toggle"><i></i>استكشف<span>المتحف</span></button>
       <a href="people.html">فهرس الأعلام</a>
-      <a href="#preview-note">مكتبة المخطوطات</a>
+      <a href="library.html">مكتبة المخطوطات</a>
       <a href="#preview-note">المعارض</a>
       <button type="button" data-open="search" class="search-toggle">بحث المتحف</button>
       <a href="#preview-note" class="about-link">عن المتحف</a>
@@ -599,7 +600,7 @@
         <div class="book-tabs">
           <button data-pick="0" aria-pressed="true"><img src="assets/images/moon.webp" alt="" loading="lazy"><span>التفهيم<small>البيروني</small></span></button>
           <button data-pick="1" aria-pressed="false"><img src="assets/images/canon.webp" alt="" loading="lazy"><span>القانون في الطب<small>ابن سينا</small></span></button>
-          <p>اختر مخطوطة لتفحصها</p>
+          <p><a class="under" href="library.html">تصفح المكتبة كاملة　←</a></p>
         </div>
       </div>
     </section>
@@ -1049,7 +1050,7 @@
       </section>
       <nav aria-label="خريطة المتحف">
         <div><h3>الناس والمكان</h3><a href="people.html">فهرس الأعلام</a><a href="#preview-note">حكايات المدن</a><a href="#preview-note">محطات في الزمن</a></div>
-        <div><h3>الكتب والشواهد</h3><a href="#preview-note">مكتبة المخطوطات</a><a href="#preview-note">المعارض</a><a href="#preview-note">غرفة الأدلة</a></div>
+        <div><h3>الكتب والشواهد</h3><a href="library.html">مكتبة المخطوطات</a><a href="#preview-note">المعارض</a><a href="#preview-note">غرفة الأدلة</a></div>
         <div><h3>تجارب تفاعلية</h3><a href="#preview-note">شبكة المعرفة</a><a href="#preview-note">من عاصر من</a><a href="#preview-note">اختبر معرفتك</a></div>
         <div><h3>عن أتعرفهم</h3><a href="#preview-note">عن المتحف</a><button type="button" data-open="search">بحث المتحف</button><a href="#top">الرئيسية</a></div>
       </nav>
@@ -1071,7 +1072,7 @@
     <h3>دليل المتحف</h3><nav><a href="people.html">فهرس الأعلام</a>
       <a href="#preview-note">حكايات المدن</a>
       <a href="#preview-note">محطات في الزمن</a>
-      <a href="#preview-note">مكتبة المخطوطات</a>
+      <a href="library.html">مكتبة المخطوطات</a>
       <a href="#preview-note">المعارض</a>
       <a href="#preview-note">غرفة الأدلة</a>
       <a href="#preview-note">شبكة المعرفة</a>
@@ -1099,8 +1100,8 @@
       <a href="#cities" data-result="0">المنصورة</a>
       <a href="#cities" data-result="1">كراتشي</a>
       <a href="#cities" data-result="2">قسنطينة</a>
-      <a href="#books" data-result="0">أبو الريحان البيروني     التفهيم</a>
-      <a href="#books" data-result="1">ابن سينا     القانون في الطب</a>
+      <a href="library.html#moon">أبو الريحان البيروني     التفهيم</a>
+      <a href="library.html#canon">ابن سينا     القانون في الطب</a>
       <a href="#fields" data-result="0">الطب</a>
       <a href="#fields" data-result="1">التعليم</a>
       <a href="#fields" data-result="2">الإغاثة</a>
