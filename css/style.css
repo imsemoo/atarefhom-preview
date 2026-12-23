@@ -95,7 +95,8 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 /* Navigation */
 .site-header { background: var(--cream); height: 6.5rem; color: var(--green); font-weight: 700 }
 .main-nav, .quick-nav { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); height: 5.625rem }
-.brand { width: 9.1875rem }
+.brand { width: 9.1875rem; mix-blend-mode: multiply }
+.brand img { filter: brightness(1.09) }
 .menu-toggle, .about-link { background: var(--green); color: var(--paper); height: 3.375rem; width: 13.375rem; display: flex; align-items: center; justify-content: center; gap: 0.375rem }
 .menu-toggle i { width: 1.125rem; height: 0.875rem; background: linear-gradient(var(--gold) 0 0) right top/100% 2px,linear-gradient(var(--gold) 0 0) right center/80% 2px,linear-gradient(var(--gold) 0 0) right bottom/60% 2px; background-repeat: no-repeat }
 .about-link { width: 11.4375rem }
@@ -174,6 +175,8 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .field-story { align-items: center; position: relative }
 .field-story:before { content: ""; position: absolute; right: -7%; height: 95%; width: 1px; background: var(--line) }
 .field-story figure { width: 50% }
+/* Match the printed background of the six object plates without touching portraits. */
+.field-story figure img { filter: brightness(1.04); mix-blend-mode: darken }
 .field-story img { aspect-ratio: 1 }
 .field-story figcaption { margin-top: 0.875rem }
 .field-copy { width: 47%; color: var(--muted); font-size: 1.1875rem }
@@ -291,7 +294,7 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .books { color: var(--paper); background: var(--green); min-height: 53.75rem; position: relative }
 .books .section-bar { position: relative; z-index: 1 }
 .book-study { align-items: flex-start; min-height: 37.625rem; position: relative }
-.book-study:before { content: ""; position: absolute; top: -6.25rem; left: -4.75rem; width: 56.25rem; height: 53.75rem; background: url(../assets/images/orbits.webp) center/contain no-repeat; pointer-events: none }
+.book-study:before { content: ""; position: absolute; top: -6.25rem; left: -4.75rem; width: 56.25rem; height: 53.75rem; background: repeating-radial-gradient(ellipse closest-side, var(--gold) 0 1px, transparent 1px 5px); mask-image: radial-gradient(ellipse closest-side,transparent 68%, black 84%, transparent 99%); opacity: .15; pointer-events: none }
 .manuscript { width: 50.5%; height: 28.625rem; transform: rotate(-5deg); margin: 5.875rem 0 0 1.375rem; position: relative; cursor: zoom-in; box-shadow: 0 0.875rem 2rem #0006 }
 .manuscript > img { height: 100% }
 .canon .manuscript { width: 21.25rem; height: 33.125rem; margin: 2.125rem 0 0 9.5rem }
@@ -324,7 +327,8 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .book-tabs p { margin-right: auto; font-size: 1.125rem }
 
 /* Time comparison */
-.timeline { background: var(--paper); color: var(--green); min-height: 53.75rem; text-align: center }
+/* The dial and all eight prints share this parchment. */
+.timeline { background: #f3efdf; color: var(--green); min-height: 53.75rem; text-align: center }
 .timeline h2, .time-person span, .dial strong, .dial u, .years [aria-pressed=true], .evidence h2, .case-tabs [aria-pressed=true], .case-copy strong { color: var(--rust) }
 .timeline header strong { font-size: 2.625rem }
 .timeline header small { color: var(--muted) }
@@ -358,7 +362,12 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .quiz i:after { content: ""; display: block; background: var(--gold); height: 100%; width: 30%; margin-right: calc(var(--round) * 33.33%) }
 .question, .solution { padding-top: 2.75rem; padding-bottom: 2.25rem; align-items: flex-start }
 .quiz figure { width: 51%; padding-top: 1.375rem }
-.quiz figure img { aspect-ratio: 1.5; border-radius: 1.625rem }
+.quiz figure img { aspect-ratio: 1.5 }
+.question figure img {
+  mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent),
+              linear-gradient(transparent, black 9% 90%, transparent);
+  mask-composite: intersect;
+}
 .quiz figcaption { margin-top: 0.875rem }
 .question-copy, .solution > div { width: 46.5%; padding-right: 3.5rem; position: relative }
 .question-copy:before { content: ""; position: absolute; right: 0; width: 1px; background: var(--on-dark-line); inset-block: 0.875rem 2.25rem }
@@ -373,6 +382,14 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .question-copy p { margin-top: 1.375rem; min-height: 6.625rem; font-weight: 600 }
 .question-copy .outline { width: 13.75rem }
 .solution figure img { object-fit: contain }
+.solution figure img[src*="thumb-"] {
+  width: min(70%, 15rem);
+  aspect-ratio: 1;
+  margin: 1rem auto 2rem;
+  border: .6rem solid var(--paper);
+  outline: 1px solid var(--gold);
+  outline-offset: .6rem;
+}
 .solution h4, .solution .actions { margin: 1.875rem 0 0.625rem }
 .solution p { margin-bottom: 1.125rem }
 .quiz-end { text-align: center }
@@ -409,7 +426,7 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 
 /* Closing cards and museum directory */
 .site-footer { background: var(--green); color: var(--paper) }
-.postcards { min-height: 30.125rem; background: url(../assets/images/profile-left.webp) left center/auto 100% no-repeat,url(../assets/images/profile-right.webp) right center/auto 100% no-repeat,var(--green); display: grid; place-items: center; text-align: center; border-bottom: 1px solid var(--line) }
+.postcards { min-height: 30.125rem; background: linear-gradient(to bottom,var(--green),transparent 7% 93%,var(--green)),url(../assets/images/profile-left.webp) left center/auto 100% no-repeat,url(../assets/images/profile-right.webp) right center/auto 100% no-repeat,#0b302c; display: grid; place-items: center; text-align: center; border-bottom: 1px solid var(--line) }
 .prints { display: flex; justify-content: center; padding-top: 1rem }
 .prints img { width: 7.5rem; height: 8.75rem; transform: rotate(13deg); border: 0.375rem solid var(--paper); box-shadow: 0 0.25rem 0.75rem #0004; filter: grayscale(1) }
 .prints img + img { margin-right: -1.625rem; transform: rotate(-13deg) }
@@ -420,7 +437,11 @@ figcaption, .caption { font-size: 0.875rem; text-align: center }
 .postcards p { margin-block: 0.75rem }
 .postcards .actions { margin-top: 1.5rem }
 .museum-mail { align-items: center; position: relative; height: 15.625rem; border-bottom: 1px solid var(--line) }
-.museum-mail img { width: 14.375rem; height: 15rem; object-fit: contain }
+.museum-mail img {
+  width: 14.375rem;
+  height: auto;
+  clip-path: polygon(11.6% 44%,18.5% 38%,17% 30%,30% 27.5%,30% 24%,35% 23%,46% 12.5%,51% 12%,57% 15.8%,83% 20.5%,80% 37%,88.2% 44%,88.2% 89%,11.6% 89%);
+}
 .museum-mail b, .site-footer nav h3 { color: var(--gold); font-size: 1.1875rem }
 .museum-mail h2 { font-size: 2.8125rem; margin-block: 0.75rem }
 .museum-mail a { position: absolute; left: 28%; top: 6.4375rem; border-radius: 0; width: 14.375rem; height: 3.9375rem }
@@ -447,6 +468,7 @@ html:has(dialog[open]) { overflow: hidden }
 .popup p { margin-block: 1rem }
 .story-layout { align-items: center; gap: 1.375rem }
 .story-layout img { width: 46% }
+#story-sindi .story-layout img { border-radius: 50% 50% 0 0; border-bottom: .25rem solid var(--gold) }
 .story-layout h2 { font-size: 2.375rem }
 .story-layout .location { color: var(--rust) }
 .zoom-dialog { width: min(75rem,96%) }
@@ -638,7 +660,7 @@ html:has(dialog[open]) { overflow: hidden }
   .document h4 { font-size: 20px }
   .document button { padding: 10px 0; gap: 12px }
   .case-tabs button { font-size: 16px }
-  .postcards { min-height: 383px; background-size: 21% 54%,21% 54%,auto; background-position: left top,right top,center }
+  .postcards { min-height: 383px; background-image: linear-gradient(to bottom,var(--green),transparent 6% 40%,#0b302c 54%,var(--green)),url(../assets/images/profile-left.webp),url(../assets/images/profile-right.webp); background-size: 100% 100%,21% 54%,21% 54%; background-position: center,left top,right top }
   .postcards h2 { font-size: min(8.6vw,36px); margin: 42px 0 32px }
   .prints img { width: 74px; height: 86px; border-width: 4px }
   .prints img + img { margin-right: -12px }
@@ -646,7 +668,7 @@ html:has(dialog[open]) { overflow: hidden }
   .postcards article { flex-direction: column; gap: 10px; text-align: center; padding-block: 24px }
   .postcards article img { width: 112px; border-width: 4px }
   .museum-mail { height: 186px }
-  .museum-mail img { width: 32%; height: auto; clip-path: inset(2px) }
+  .museum-mail img { width: 32% }
   .museum-mail h2 { font-size: 21px; margin: 8px 0 16px }
   .museum-mail b,.site-footer nav h3 { font-size: 15px }
   .museum-mail p { display: none }
