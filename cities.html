@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حكايات المدن | أتعرفهم</title>
+  <meta name="description" content="اختر مدينة على الخريطة من طنجة إلى فتح بور سيكري وتتبع حكايات التعليم والعمارة والرحلة والطب والإغاثة">
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/cities.css?v=1">
+  <script defer src="js/cities.js?v=1"></script>
+</head>
+<body class="atlas-page">
+  <a href="#directory" class="skip-link">تخط إلى فهرس المدن</a>
+  <header class="wrap atlas-nav">
+    <a class="brand" href="index.html"><img src="assets/images/logo.webp" alt="أتعرفهم"></a>
+    <a href="people.html">فهرس الأعلام</a>
+    <a href="library.html">مكتبة المخطوطات</a>
+    <a href="timeline.html">محطات في الزمن</a>
+    <a href="evidence.html">غرفة الأدلة</a>
+    <a href="#directory">فهرس المدن</a>
+  </header>
+  <main>
+    <div class="atlas" id="atlas">
+      <section class="chart" aria-label="خريطة المدن">
+        <header><h1>حكايات المدن</h1><span>اختر مدينة</span></header>
+        <nav class="coast" aria-label="مواقع المدن">
+          <span class="north" aria-hidden="true">ش<br>↑</span>
+          <span class="sea">بحر العرب</span>
+          <a href="#constantine" class="pin northward" style="--x:21%;--y:37.3%"><span>قسنطينة</span></a>
+          <a href="#edirne" class="pin northward" style="--x:40.3%;--y:26.6%"><span>أدرنة</span></a>
+          <a href="#sikri" class="pin northward" style="--x:90.1%;--y:56%"><span>فتح بور سيكري</span></a>
+          <a href="#mansoura" class="pin south" style="--x:45.1%;--y:48%"><span>المنصورة</span></a>
+          <a href="#karachi" class="pin south" style="--x:79.7%;--y:60.4%"><span>كراتشي</span></a>
+          <a href="#tangier" class="pin south" style="--x:8.9%;--y:38.5%"><span>طنجة</span></a>
+        </nav>
+        <p>خريطة مواقع تقريبية　 بلا حدود سياسية</p>
+        <div class="travel" hidden>
+          <span aria-live="polite"></span>
+          <a>المدينة التالية　←</a>
+        </div>
+      </section>
+      <div class="city-pages">
+        <article class="place" id="constantine" aria-label="قسنطينة" tabindex="-1">
+          <figure>
+            <img class="landmark" src="assets/images/constantine.webp" alt="قسنطينة　صورة عام 1924" fetchpriority="high">
+            <img class="keepsake" src="assets/images/city-badis.webp" alt="عبد الحميد بن باديس">
+            <figcaption>صورة عام 1924</figcaption>
+          </figure>
+          <div class="place-copy">
+            <h2>قسنطينة</h2>
+            <p class="place-person">الجزائر　 عبد الحميد بن باديس</p>
+            <h3>من يدفع أجر الدرس في قسنطينة</h3>
+            <p class="place-intro">في قسنطينة فتح ابن باديس باب الدرس لبنات المدينة وجعل تعليمهن مجانيا</p>
+            <a href="#story-constantine" class="read-place">اقرأ الحكاية　←</a>
+            <a class="next-place" href="#edirne">من حلقات الدرس إلى مدارس السليمية<b>أدرنة　←</b></a>
+          </div>
+        </article>
+        <article class="place" id="edirne" aria-label="أدرنة" tabindex="-1">
+          <figure>
+            <img class="landmark" src="assets/images/edirne.webp" alt="أدرنة　القبة عام 2012" loading="lazy">
+            <img class="keepsake" src="assets/images/era-sinan.webp" alt="المعمار سنان">
+            <figcaption>القبة عام 2012<br>الشخصية تصور فني بالذكاء الاصطناعي</figcaption>
+          </figure>
+          <div class="place-copy">
+            <h2>أدرنة</h2>
+            <p class="place-person">تركيا　 المعمار سنان</p>
+            <h3>كيف تبدو القبة من كل زاوية</h3>
+            <p class="place-intro">في جامع السليمية ترك سنان للعين فضاء متصلا تحت قبة واحدة</p>
+            <a href="#story-edirne" class="read-place">اقرأ الحكاية　←</a>
+            <a class="next-place" href="#sikri">شاهد عاصمة من القرن نفسه<b>فتح بور سيكري　←</b></a>
+          </div>
+        </article>
+        <article class="place" id="sikri" aria-label="فتح بور سيكري" tabindex="-1">
+          <figure>
+            <img class="landmark" src="assets/images/sikri.webp" alt="فتح بور سيكري　قصر بانش محل" loading="lazy">
+            <img class="keepsake" src="assets/images/era-akbar.webp" alt="جلال الدين أكبر">
+            <figcaption>قصر بانش محل<br>الشخصية تصور فني بالذكاء الاصطناعي</figcaption>
+          </figure>
+          <div class="place-copy">
+            <h2>فتح بور سيكري</h2>
+            <p class="place-person">الهند　 جلال الدين أكبر</p>
+            <h3>ماذا بقي من عاصمة قصيرة العمر</h3>
+            <p class="place-intro">كانت فتح بور سيكري عاصمة لنحو 10 سنوات وما زالت ساحاتها تروي حكاية أكبر</p>
+            <a href="#story-sikri" class="read-place">اقرأ الحكاية　←</a>
+            <a class="next-place" href="#mansoura">من قصر في الهند إلى مركز طبي على النيل<b>المنصورة　←</b></a>
+          </div>
+        </article>
+        <article class="place" id="mansoura" aria-label="المنصورة" tabindex="-1">
+          <figure>
+            <img class="landmark" src="assets/images/mansoura.webp" alt="المنصورة　صورة عام 2026" loading="lazy">
+            <img class="keepsake" src="assets/images/city-ghoneim.webp" alt="محمد غنيم">
+            <figcaption>صورة عام 2026</figcaption>
+          </figure>
+          <div class="place-copy">
+            <h2>المنصورة</h2>
+            <p class="place-person">مصر　 محمد غنيم</p>
+            <h3>من وقف معه في غرفة الجراحة</h3>
+            <p class="place-intro">يحمل المركز اسم محمد غنيم لكن وراء جراحة عام 1976 فريقا من أطباء المنصورة</p>
+            <a href="#story-mansoura" class="read-place">اقرأ الحكاية　←</a>
+            <a class="next-place" href="#karachi">من غرفة الجراحة إلى شوارع كراتشي<b>كراتشي　←</b></a>
+          </div>
+        </article>
+        <article class="place" id="karachi" aria-label="كراتشي" tabindex="-1">
+          <figure>
+            <img class="landmark" src="assets/images/karachi.webp" alt="كراتشي　صورة عام 2015" loading="lazy">
+            <img class="keepsake" src="assets/images/city-edhi.webp" alt="عبد الستار إيدهي">
+            <figcaption>صورة عام 2015</figcaption>
+          </figure>
+          <div class="place-copy">
+            <h2>كراتشي</h2>
+            <p class="place-person">باكستان　 عبد الستار إيدهي</p>
+            <h3>ماذا تفعل إن لم تصل سيارة الإسعاف</h3>
+            <p class="place-intro">بدأ إيدهي في كراتشي بمستوصف صغير ثم قاد سيارة الإسعاف بنفسه</p>
+            <a href="#story-karachi" class="read-place">اقرأ الحكاية　←</a>
+            <a class="next-place" href="#tangier">من شوارع كراتشي إلى أول طريق ابن بطوطة<b>طنجة　←</b></a>
+          </div>
+        </article>
+        <article class="place" id="tangier" aria-label="طنجة" tabindex="-1">
+          <figure>
+            <img class="landmark" src="assets/images/tangier.webp" alt="طنجة　ميناء طنجة　 صورة حديثة" loading="lazy">
+            <img class="keepsake" src="assets/images/era-battuta.webp" alt="ابن بطوطة">
+            <figcaption>ميناء طنجة اليوم<br>الشخصية تصور فني بالذكاء الاصطناعي</figcaption>
+          </figure>
+          <div class="place-copy">
+            <h2>طنجة</h2>
+            <p class="place-person">المغرب　 ابن بطوطة</p>
+            <h3>كيف بدأت رحلة استمرت عقودا</h3>
+            <p class="place-intro">خرج ابن بطوطة من طنجة يريد مكة ولم يكن يعرف متى سيعود إلى مدينته</p>
+            <a href="#story-tangier" class="read-place">اقرأ الحكاية　←</a>
+            <a class="next-place" href="#constantine">على ساحل شمال أفريقيا إلى قسنطينة<b>قسنطينة　←</b></a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <section class="city-reading wrap" id="story-constantine" tabindex="-1">
+      <div>
+        <a class="under" href="#constantine">↑　عد إلى قسنطينة</a>
+        <h2>مدرسة على قدر ما تملك الأسرة</h2>
+        <p>تخيل بيتا فيه بنت وولد ولا يكفي المال لدفع أجر الدرس إلا لأحدهما في إعلان جمعية التربية والتعليم بقسنطينة نجد جوابا على هذا السؤال</p>
+        <p>نص الإعلان على أن البنات يتعلمن مجانا وأن تعليم البنين يراعي قدرة الأهل على الدفع فلا يحرم العجز عن المصاريف طفلا من الدراسة</p>
+        <a class="read-place" href="badis.html">سيرة عبد الحميد بن باديس　←</a>
+
+      </div>
+      <figure>
+        <img src="assets/images/constantine.webp" alt="قسنطينة" loading="lazy">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Constantine_Pont_Sidi_M'Cid_1924.jpg" target="_blank" rel="noopener">مصدر الصورة　<bdi>René Defonseca   CC BY-SA 4.0</bdi> ↗</a>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">الترخيص ↗</a>
+        <a href="https://asjp.cerist.dz/en/downArticle/91/1/1/56563#page=41" target="_blank" rel="noopener">إعلان المدرسة في الهامش الثاني ↗</a></figcaption>
+      </figure>
+    </section>
+    <section class="city-reading wrap" id="story-edirne" tabindex="-1">
+      <div>
+        <a class="under" href="#edirne">↑　عد إلى أدرنة</a>
+        <h2>ثماني دعائم تحمل السماء</h2>
+        <p>ارفع عينيك إلى محيط القبة وتتبع النوافذ من حولها ثم انظر إلى مواضع التقاء العقود أسفلها هنا يظهر السؤال الذي واجه المعمار سنان في أدرنة</p>
+        <p>استندت القبة إلى ثماني دعائم فاجتمعت مساحة الصلاة تحت سقف واحد وخارج المسجد ضم المجمع مدارس وسوقا لتستمر حياة المكان بعد خروج المصلين</p>
+        <a class="read-place" href="timeline.html#sinan">محطة المعمار سنان　←</a>
+
+      </div>
+      <figure>
+        <img src="assets/images/edirne.webp" alt="أدرنة" loading="lazy">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Selimiye_Mosque_dome.jpg" target="_blank" rel="noopener">مصدر الصورة　<bdi>ROFI44WIK　 CC BY-SA 3.0</bdi> ↗</a>
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">الترخيص ↗</a>
+        <a href="https://whc.unesco.org/en/list/1366/" target="_blank" rel="noopener">اليونسكو　 جامع السليمية ↗</a></figcaption>
+      </figure>
+    </section>
+    <section class="city-reading wrap" id="story-sikri" tabindex="-1">
+      <div>
+        <a class="under" href="#sikri">↑　عد إلى فتح بور سيكري</a>
+        <h2>حين غادر البلاط وبقي الحجر</h2>
+        <p>ابدأ من الأعمدة المفتوحة في قصر بانش محل ثم تخيل ما كان حوله من ساحات للقادمين ومساكن لأهل البلاط ومواضع لإدارة شؤون الحكم</p>
+        <p>في النصف الثاني من القرن 16 جمع أكبر في مدينته القصور والمباني الإدارية والمسجد ورغم قصر المدة التي ظلت فيها عاصمة ما زال ترتيب مبانيها يكشف كيف كانت تعمل</p>
+        <a class="read-place" href="timeline.html#akbar">محطة جلال الدين أكبر　←</a>
+
+      </div>
+      <figure>
+        <img src="assets/images/sikri.webp" alt="فتح بور سيكري" loading="lazy">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Fatehpur_Sikri_Panch_Mahal.jpg" target="_blank" rel="noopener">مصدر الصورة　<bdi>Bruno Girin　 CC BY-SA 2.0</bdi> ↗</a>
+        <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">الترخيص ↗</a>
+        <a href="https://whc.unesco.org/en/list/255/" target="_blank" rel="noopener">اليونسكو　 فتح بور سيكري ↗</a></figcaption>
+      </figure>
+    </section>
+    <section class="city-reading wrap" id="story-mansoura" tabindex="-1">
+      <div>
+        <a class="under" href="#mansoura">↑　عد إلى المنصورة</a>
+        <h2>سبع سنوات بين العملية والمركز</h2>
+        <p>في مارس 1976 بدأت في المنصورة سلسلة عمليات زراعة كلى من متبرعين أحياء لكن مبنى المركز الذي نعرفه اليوم لم يكن قد اكتمل بعد</p>
+        <p>تروي الجامعة كيف ساعدت منحة هولندية وتبرعات أهل المنصورة في بناء المركز حتى اكتمل عام 1983 وهكذا امتدت الحكاية من فريق داخل غرفة العمليات إلى شركاء من خارج المستشفى</p>
+        <a class="read-place" href="ghoneim.html">سيرة محمد غنيم　←</a>
+        <a class="under" href="evidence.html#team">افحص خبر الجامعة ←</a>
+      </div>
+      <figure>
+        <img src="assets/images/mansoura.webp" alt="المنصورة" loading="lazy">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Mansoura-Egypt.jpg" target="_blank" rel="noopener">مصدر الصورة　<bdi>Michael Botros   CC BY 4.0</bdi> ↗</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">الترخيص ↗</a>
+        <a href="https://www.mans.edu.eg/mans-news-archive-2016/the-launch-of-dr-mohamed-ghoneim-name-on-the-kidney-disease-center-in-honor-of-the-medical-and-scientific-efforts" target="_blank" rel="noopener">جامعة المنصورة　 تأسيس المركز ↗</a></figcaption>
+      </figure>
+    </section>
+    <section class="city-reading wrap" id="story-karachi" tabindex="-1">
+      <div>
+        <a class="under" href="#karachi">↑　عد إلى كراتشي</a>
+        <h2>المسافة بين البيت والمستوصف</h2>
+        <p>وجود طبيب في الحي لا يحل مشكلة مريض يعجز عن الوصول إليه وفي كراتشي كان إيدهي يعرف هذه المسافة لأنه قطعها بنفسه خلف مقود سيارة إسعاف</p>
+        <p>انضم متطوعون من بينهم طلاب طب فتوزعت المهام بين أكثر من شخص واتسع نطاق الخدمة خارج حدود الغرفة التي بدأ منها</p>
+        <a class="read-place" href="edhi.html">سيرة عبد الستار إيدهي　←</a>
+
+      </div>
+      <figure>
+        <img src="assets/images/karachi.webp" alt="كراتشي" loading="lazy">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Edhi_Foundation_Pakistan.jpg" target="_blank" rel="noopener">مصدر الصورة　<bdi>Voice of America</bdi> ↗</a>
+
+        <a href="https://www.aljazeera.com/features/2017/2/28/abdul-sattar-edhi-why-google-honours-him-today" target="_blank" rel="noopener">الجزيرة　 المستوصف والمتطوعون ↗</a></figcaption>
+      </figure>
+    </section>
+    <section class="city-reading wrap" id="story-tangier" tabindex="-1">
+      <div>
+        <a class="under" href="#tangier">↑　عد إلى طنجة</a>
+        <h2>طريق بدأ بخطوة واحدة</h2>
+        <p>في عام 1325 غادر ابن بطوطة طنجة قاصدا الحج وكان في الحادية والعشرين من عمره وسار شرقا بمحاذاة ساحل شمال أفريقيا</p>
+        <p>بعد أن اتسع سفره ووصل إلى الهند ومالي أملى أخبار رحلاته على ابن جزي في المغرب وهكذا عاد الطريق الذي بدأه وحده حكاية يرافقه فيها القراء</p>
+        <a class="read-place" href="timeline.html#battuta">محطة ابن بطوطة　←</a>
+
+      </div>
+      <figure>
+        <img src="assets/images/tangier.webp" alt="طنجة" loading="lazy">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Port_Tanger.Morocco_-_panoramio.jpg" target="_blank" rel="noopener">مصدر الصورة　<bdi>Hiroki Ogawa　 CC BY 3.0</bdi> ↗</a>
+        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">الترخيص ↗</a>
+        <a href="https://orias.berkeley.edu/resources-teachers/travels-ibn-battuta" target="_blank" rel="noopener">جامعة بيركلي　 رحلات ابن بطوطة ↗</a></figcaption>
+      </figure>
+    </section>
+    <nav class="wrap directory" id="directory" aria-label="فهرس المدن" tabindex="-1">
+      <h2>فهرس المدن</h2>
+      <a href="#constantine"><b>01</b><strong>قسنطينة</strong><span>عبد الحميد بن باديس</span>←</a>
+      <a href="#edirne"><b>02</b><strong>أدرنة</strong><span>المعمار سنان</span>←</a>
+      <a href="#sikri"><b>03</b><strong>فتح بور سيكري</strong><span>جلال الدين أكبر</span>←</a>
+      <a href="#mansoura"><b>04</b><strong>المنصورة</strong><span>محمد غنيم</span>←</a>
+      <a href="#karachi"><b>05</b><strong>كراتشي</strong><span>عبد الستار إيدهي</span>←</a>
+      <a href="#tangier"><b>06</b><strong>طنجة</strong><span>ابن بطوطة</span>←</a>
+    </nav>
+  </main>
+  <footer class="atlas-footer"><a href="timeline.html">اكتشف من عاصر من　←</a></footer>
+</body>
+</html>

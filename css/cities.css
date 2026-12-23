@@ -1,0 +1,107 @@
+/* Museum atlas */
+.atlas-page { background: #f9f3e9 }
+.atlas-nav,.chart header,.travel,.directory a { display:flex; align-items:center; justify-content:space-between }
+.atlas-nav { min-height:5.6rem; font-size:1.12rem; font-weight:600 }
+.atlas-nav a:last-child,.read-place,.atlas-footer { background:var(--green); color:var(--paper); padding:.85rem 2rem; text-align:center; font-weight:600 }
+.atlas-page a:hover { text-decoration:underline; text-underline-offset:.3em }
+.atlas { max-width:1600px; margin:auto; display:grid; grid-template-columns:63% 37%; direction:ltr }
+.atlas > * { direction:rtl; min-width:0 }
+.chart { color:var(--paper); background:#0c312a; display:flex; flex-direction:column; justify-content:center }
+.chart header,.chart > p,.travel { margin-inline:6% }
+.chart header { min-height:10rem }
+.chart h1,.place h2,.directory h2,.city-reading h2 { font:750 2.9rem/1.4 Alexandria,sans-serif }
+.chart header span { color:var(--gold) }
+.chart > p { padding:2rem 0; border-bottom:1px solid var(--on-dark-line); font-size:1.1rem }
+.travel { gap:1rem; padding:2rem 0; font-weight:600 }
+.travel a { flex:none; background:var(--gold); padding:.85rem 1.5rem; color:var(--green) }
+.travel span { font-size:1.15rem }
+.coast { position:relative; width:100%; aspect-ratio:910/442; background:#103c39 url(../assets/images/city-coast.png) center/100% 100% no-repeat; box-shadow:0 0 0 1px #103c39; container-type:inline-size }
+.coast .pin { position:absolute; top:var(--y); left:var(--x); transform:translate(-50%,-50%); width:44px; height:44px; display:grid; place-items:center; z-index:1 }
+.pin::before,.pin::after { content:""; background:var(--green); position:absolute }
+.pin::before { border:2px solid var(--paper); border-radius:50%; width:2.05cqw; aspect-ratio:1; min-width:10px; z-index:1 }
+.pin::after { height:4cqw; width:1px; bottom:50% }
+.pin span { position:absolute; bottom:calc(50% + 2.9cqw); padding:.55cqw 1.9cqw; background:var(--green); font-size:clamp(12px,2.12cqw,21px); font-weight:600; white-space:nowrap; line-height:1.65; z-index:1 }
+.south span { bottom:auto; top:calc(50% + 3.2cqw) }
+.south::after { bottom:auto; top:50% }
+.pin[href="#sikri"] span { transform:translateX(-13%) }
+.pin[href="#mansoura"] span { transform:translateX(22%) }
+.pin[href="#karachi"] span { transform:translateX(-10%) }
+.pin:is([aria-current],:hover,:focus-visible) span,.pin[aria-current]::before { background:var(--rust); color:white }
+.pin[aria-current]::before { outline:2px solid var(--rust) }
+.north,.sea { position:absolute; font-size:1.8cqw; text-align:center }
+.north { left:5%; bottom:8%; color:var(--green); border:1px dashed; border-radius:50%; width:8cqw; line-height:1.2; padding:.7cqw 0; font-size:2.4cqw }
+.sea { left:68%; bottom:3% }
+
+/* A portrait over its setting */
+.place { min-height:100%; display:flex; flex-direction:column }
+.place figure { position:relative }
+.landmark { aspect-ratio:530/282; filter:grayscale(1) }
+.keepsake { position:absolute; left:6%; bottom:-2%; width:33%; height:51%; object-fit:contain; filter:drop-shadow(2px 5px 4px #0003) }
+.keepsake[src*="era-"] { background:var(--paper); border:5px solid var(--paper); transform:rotate(-6deg); width:30%; height:auto; aspect-ratio:1 }
+.place figcaption { min-height:4.6rem; padding:1rem 8% 0 39%; font-size:.92rem; color:var(--muted) }
+.place-copy { padding:1rem 8% 2rem; display:flex; flex-direction:column; flex:1 }
+.place h2 { font-size:3.1rem }
+.place-person { color:var(--rust); font-weight:600; margin-top:.45rem }
+.place h3 { font-size:1.65rem; margin:2.4rem 0 1.45rem }
+.place-intro { padding-bottom:2rem }
+.place-copy .read-place { margin-top:auto }
+.next-place { display:none }
+.place:focus,.city-reading:focus,.directory:focus { outline:none; box-shadow:none }
+
+/* Read on and return to the selected marker */
+.city-reading { display:grid; grid-template-columns:1fr 40%; gap:6%; padding-block:4rem }
+.city-reading h2,.directory h2 { margin:1rem 0 2rem; font-size:2.4rem }
+.city-reading p { line-height:2; margin-bottom:1.3rem }
+.city-reading .read-place { display:inline-block; margin:0 0 1rem 1rem }
+.city-reading a:not(.read-place),.directory b { color:var(--rust) }
+.city-reading figcaption { display:grid; gap:.65rem; padding-top:1rem; font-size:1rem }
+.directory { padding-block:2rem 4rem }
+.directory a { border-top:1px solid var(--line); padding-block:1.4rem; gap:2rem }
+.directory strong { font-size:1.65rem; width:32% }
+.directory span { flex:1 }
+.directory a[aria-current] { color:var(--rust) }
+@media(prefers-reduced-motion:no-preference){
+  .place:not([hidden]),.city-reading:not([hidden]) { animation:reveal .32s ease-out }
+  .pin[aria-current]::before { animation:locate .48s ease-out }
+  @keyframes locate { from { outline-offset:12px; outline-color:transparent } to { outline-offset:0 } }
+}
+@media(min-width:761px) and (max-width:1050px){
+  :root { font-size:13px; --gutter:24px }
+  .atlas { grid-template-columns:60% 40% }
+  .chart header { min-height:7rem }
+  .chart h1,.place h2 { font-size:2.4rem }
+  .travel { flex-wrap:wrap }
+  .place-copy { padding:1rem 6% }
+  .place h3 { margin:1rem 0 }
+}
+@media(max-width:760px){
+  .atlas-nav { min-height:64px; font-size:13px }
+  .atlas-nav a:not(.brand):not(:last-child):not([href="people.html"]) { display:none }
+  .atlas-nav a:last-child { padding:.7rem }
+  .atlas { display:block }
+  .chart header { min-height:4.5rem; font-size:14px }
+  .chart h1 { font-size:23px }
+  .chart > p { border:none; text-align:center; padding:.4rem 0; font-size:11px }
+  .chart .travel,.place-intro { display:none }
+  .pin span { padding:3px 6px; font-size:clamp(10px,2.85cqw,14px) }
+  .pin.northward span { bottom:calc(50% + 13px) }
+  .pin.south span { top:calc(50% + 14px) }
+  .pin::after { height:17px }
+  .pin[href="#sikri"] span { transform:translateX(-19%) }
+  .landmark { height:clamp(116px,34vw,215px) }
+  .keepsake,.keepsake[src*="era-"] { width:min(28%,146px); height:auto; bottom:-7% }
+  .place figcaption { min-height:3.3rem; padding:.6rem 6% 0 35%; font-size:12px }
+  .place-copy { padding:.6rem 6% 1.2rem }
+  .place h2 { font-size:28px }
+  .place-person { font-size:16px }
+  .place h3 { font-size:19px; margin:1.2rem 0 1.5rem }
+  .read-place { font-size:16px }
+  .next-place { display:flex; justify-content:space-between; align-items:center; gap:.6rem; font-size:13px; line-height:1.6; text-align:start; color:var(--muted); margin-top:.45rem }
+  .next-place b { color:var(--rust); flex:none }
+  .directory a { gap:.7rem; font-size:14px }
+  .directory strong { font-size:16px }
+  .city-reading { display:block; padding-block:1.6rem; font-size:17px }
+  .city-reading h2,.directory h2 { font-size:24px; margin-bottom:1rem }
+  .city-reading figcaption { font-size:14px }
+}
+@media(scripting:none){.atlas { display:block }.place { max-width:540px; margin:auto }}
