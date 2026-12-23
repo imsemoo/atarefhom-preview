@@ -185,6 +185,10 @@ document.addEventListener('click', event => {
   const trigger = event.target.closest('[data-open]');
   if (trigger) {
     const dialog = document.getElementById(trigger.dataset.open);
+    if (dialog.matches('.zoom-dialog') && window.PhotoSwipe) {
+      openManuscripts(dialog, trigger);
+      return;
+    }
     dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -203,6 +207,11 @@ document.addEventListener('click', event => {
 });
 
 // Only the selected film can play. Keep the screen in place between choices.
+// Keep native controls available if the local player bundle fails to load.
+if (customElements.get('media-controller')) {
+  document.querySelectorAll('.museum-player video').forEach(video => video.controls = false);
+}
+
 const stage = document.querySelector('.film-stage');
 const moon = document.querySelector('#moon-film');
 const moonToggle = document.querySelector('[data-moon]');
@@ -256,7 +265,7 @@ document.querySelectorAll('video').forEach(video => {
   video.addEventListener('ended', () => {
     if (video.closest('#moon-film')) return closeMoon();
     video.hidden = true;
-    video.previousElementSibling.hidden = false;
+    video.closest('.screen').querySelector('[data-play]').hidden = false;
   });
 });
 
@@ -331,4 +340,62 @@ const destination = document.getElementById(location.hash.slice(1));
 if (resultIndex && destination?.matches('[data-switch]') &&
     childrenOf(destination, '[data-panel]').some(panel => panel.dataset.panel === resultIndex)) {
   showPanel(destination, Number(resultIndex));
+}
+
+
+// The native dialogs also provide the image and attribution for each slide.
+function openManuscripts(selected, trigger) {
+  const copies = [...document.querySelectorAll('.zoom-dialog')];
+  const reader = new PhotoSwipe({
+    dataSource: copies.map(copy => ({
+      src: copy.querySelector('img').src,
+      alt: copy.querySelector('img').alt,
+      width: Number(copy.dataset.width),
+      height: Number(copy.dataset.height)
+    })),
+    index: copies.indexOf(selected),
+    mainClass: 'manuscript-reader',
+    bgOpacity: 1,
+    paddingFn: viewport => ({ top: 64, bottom: viewport.y <= 440 ? 58 : viewport.x < 620 ? 110 : 84, left: 12, right: 12 }),
+    showHideAnimationType: reduceMotion.matches ? 'none' : 'fade',
+    zoomAnimationDuration: reduceMotion.matches ? 0 : 220,
+    maxZoomLevel: levels => Math.max(2, levels.fit * 5),
+    wheelToZoom: true,
+    loop: false,
+    tapAction: 'toggle-controls',
+    closeTitle: 'إغلاق',
+    zoomTitle: 'تبديل التكبير',
+    arrowPrevTitle: 'المخطوطة السابقة',
+    arrowNextTitle: 'المخطوطة التالية',
+    errorMsg: 'تعذر تحميل المخطوطة'
+  });
+  const tools = document.querySelector('#manuscript-tools').content.firstElementChild.cloneNode(true);
+  const reset = tools.querySelector('[data-scale="fit"]');
+  reader.on('afterInit', () => {
+    reader.element.setAttribute('aria-label', 'فحص المخطوطات');
+    reader.element.append(tools);
+  });
+  reader.on('change', () => {
+    const current = copies[reader.currIndex];
+    tools.querySelector('strong').textContent = current.getAttribute('aria-label');
+    tools.querySelector('a').href = current.querySelector('a').href;
+  });
+  reader.on('zoomPanUpdate', ({ slide }) => {
+    if (slide !== reader.currSlide) return;
+    const zoom = slide.currZoomLevel;
+    reset.textContent = Math.round(100 * zoom / slide.zoomLevels.initial) + '%';
+    tools.querySelector('[data-scale="out"]').disabled = zoom <= slide.zoomLevels.initial;
+    tools.querySelector('[data-scale="in"]').disabled = zoom >= slide.zoomLevels.max;
+  });
+  tools.addEventListener('click', event => {
+    const action = event.target.dataset.scale;
+    if (!action) return;
+    const slide = reader.currSlide;
+    const fit = slide.zoomLevels.initial;
+    const factor = action === 'in' ? 1.5 : 1 / 1.5;
+    const target = action === 'fit' ? fit : Math.max(fit, slide.currZoomLevel * factor);
+    reader.zoomTo(target, reader.getViewportCenterPoint(), reduceMotion.matches ? 0 : 180);
+  });
+  reader.on('destroy', () => trigger.focus({ preventScroll: true }));
+  reader.init();
 }

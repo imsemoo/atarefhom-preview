@@ -6,9 +6,12 @@
   <title>أتعرفهم | متحف رقمي لأعلام المسلمين</title>
   <meta name="description" content="اكتشف حكايات أعلام المسلمين من خلال صورهم ومدنهم ومخطوطاتهم وشواهد من حياتهم">
   <meta name="theme-color" content="#fbf2e5">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="vendor/photoswipe/dist/photoswipe.css">
+  <link rel="stylesheet" href="css/style.css?v=12">
+  <script defer src="vendor/photoswipe/dist/umd/photoswipe.umd.min.js"></script>
+  <script defer src="vendor/media-chrome/dist/iife/index.js"></script>
   <script defer src="vendor/embla/embla-carousel.umd.js"></script>
-  <script defer src="js/main.js?v=8"></script>
+  <script defer src="js/main.js?v=9"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">تخط إلى المحتوى</a>
@@ -304,7 +307,18 @@
             <article id="film-rescue" class="film">
               <div class="screen">
                 <button data-play aria-label="تشغيل من يقود الإسعاف"><img loading="lazy" src="assets/video/rescue-cover.webp?v=7" alt=""><span>شاهد الفيلم</span></button>
-                <video hidden controls playsinline preload="none" aria-label="من يقود الإسعاف" poster="assets/video/rescue-cover.webp?v=7" src="assets/video/rescue.mp4?v=6"></video>
+                <media-controller dir="ltr" class="museum-player" autohide="3">
+                  <video slot="media" hidden controls playsinline preload="none" aria-label="من يقود الإسعاف" poster="assets/video/rescue-cover.webp?v=7" src="assets/video/rescue.mp4?v=6"></video>
+                  <media-control-bar noautohide>
+                    <media-play-button aria-label="تشغيل أو إيقاف"></media-play-button>
+                    <media-mute-button aria-label="كتم الصوت أو استعادته"></media-mute-button>
+                    <media-volume-range aria-label="مستوى الصوت"></media-volume-range>
+                    <media-time-display showduration></media-time-display>
+                    <media-time-range aria-label="موضع التشغيل"></media-time-range>
+                    <media-playback-rate-button rates="0.75 1 1.25 1.5 2" aria-label="سرعة التشغيل"></media-playback-rate-button>
+                    <media-fullscreen-button aria-label="ملء الشاشة"></media-fullscreen-button>
+                  </media-control-bar>
+                </media-controller>
               </div>
               <p class="synopsis">من غرفة صغيرة في كراتشي إلى خدمة إسعاف يقودها متطوعون</p>
               <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
@@ -316,7 +330,18 @@
             <article id="film-school" class="film" hidden>
               <div class="screen">
                 <button data-play aria-label="تشغيل من يدفع أجر الدرس"><img loading="lazy" src="assets/video/school-cover.webp?v=8" alt=""><span>شاهد الفيلم</span></button>
-                <video hidden controls playsinline preload="none" aria-label="من يدفع أجر الدرس" poster="assets/video/school-cover.webp?v=8" src="assets/video/school.mp4?v=6"></video>
+                <media-controller dir="ltr" class="museum-player" autohide="3">
+                  <video slot="media" hidden controls playsinline preload="none" aria-label="من يدفع أجر الدرس" poster="assets/video/school-cover.webp?v=8" src="assets/video/school.mp4?v=6"></video>
+                  <media-control-bar noautohide>
+                    <media-play-button aria-label="تشغيل أو إيقاف"></media-play-button>
+                    <media-mute-button aria-label="كتم الصوت أو استعادته"></media-mute-button>
+                    <media-volume-range aria-label="مستوى الصوت"></media-volume-range>
+                    <media-time-display showduration></media-time-display>
+                    <media-time-range aria-label="موضع التشغيل"></media-time-range>
+                    <media-playback-rate-button rates="0.75 1 1.25 1.5 2" aria-label="سرعة التشغيل"></media-playback-rate-button>
+                    <media-fullscreen-button aria-label="ملء الشاشة"></media-fullscreen-button>
+                  </media-control-bar>
+                </media-controller>
               </div>
               <p class="synopsis">إعلان في قسنطينة يفتح باب المدرسة أمام البنات</p>
               <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
@@ -328,7 +353,18 @@
             <article id="film-light" class="film" hidden>
               <div class="screen">
                 <button data-play aria-label="تشغيل لماذا تنقلب الصورة"><img loading="lazy" src="assets/video/light-cover.webp?v=7" alt=""><span>شاهد الفيلم</span></button>
-                <video hidden controls playsinline preload="none" aria-label="لماذا تنقلب الصورة" poster="assets/video/light-cover.webp?v=7" src="assets/video/light.mp4?v=6"></video>
+                <media-controller dir="ltr" class="museum-player" autohide="3">
+                  <video slot="media" hidden controls playsinline preload="none" aria-label="لماذا تنقلب الصورة" poster="assets/video/light-cover.webp?v=7" src="assets/video/light.mp4?v=6"></video>
+                  <media-control-bar noautohide>
+                    <media-play-button aria-label="تشغيل أو إيقاف"></media-play-button>
+                    <media-mute-button aria-label="كتم الصوت أو استعادته"></media-mute-button>
+                    <media-volume-range aria-label="مستوى الصوت"></media-volume-range>
+                    <media-time-display showduration></media-time-display>
+                    <media-time-range aria-label="موضع التشغيل"></media-time-range>
+                    <media-playback-rate-button rates="0.75 1 1.25 1.5 2" aria-label="سرعة التشغيل"></media-playback-rate-button>
+                    <media-fullscreen-button aria-label="ملء الشاشة"></media-fullscreen-button>
+                  </media-control-bar>
+                </media-controller>
               </div>
               <p class="synopsis">اتبع شعاع الضوء من رأس السهم إلى أسفل الشاشة</p>
               <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
@@ -340,7 +376,18 @@
             <article id="film-crank" class="film" hidden>
               <div class="screen">
                 <button data-play aria-label="تشغيل من الدوران إلى التردد"><img loading="lazy" src="assets/video/crank-cover.webp?v=7" alt=""><span>شاهد الفيلم</span></button>
-                <video hidden controls playsinline preload="none" aria-label="من الدوران إلى التردد" poster="assets/video/crank-cover.webp?v=7" src="assets/video/crank.mp4?v=6"></video>
+                <media-controller dir="ltr" class="museum-player" autohide="3">
+                  <video slot="media" hidden controls playsinline preload="none" aria-label="من الدوران إلى التردد" poster="assets/video/crank-cover.webp?v=7" src="assets/video/crank.mp4?v=6"></video>
+                  <media-control-bar noautohide>
+                    <media-play-button aria-label="تشغيل أو إيقاف"></media-play-button>
+                    <media-mute-button aria-label="كتم الصوت أو استعادته"></media-mute-button>
+                    <media-volume-range aria-label="مستوى الصوت"></media-volume-range>
+                    <media-time-display showduration></media-time-display>
+                    <media-time-range aria-label="موضع التشغيل"></media-time-range>
+                    <media-playback-rate-button rates="0.75 1 1.25 1.5 2" aria-label="سرعة التشغيل"></media-playback-rate-button>
+                    <media-fullscreen-button aria-label="ملء الشاشة"></media-fullscreen-button>
+                  </media-control-bar>
+                </media-controller>
               </div>
               <p class="synopsis">راقب النقطة الحمراء وهي تحول دوران العجلة إلى حركة مستقيمة</p>
               <small>تعليق عربي مولد بالذكاء الاصطناعي</small>
@@ -465,7 +512,16 @@
             <span class="lens" aria-hidden="true"></span>
           </button>
           <section id="moon-film" hidden>
-            <video controls playsinline preload="none" aria-label="رسم متحرك صامت لأطوار القمر" src="assets/video/moon.mp4"></video>
+            <media-controller dir="ltr" class="museum-player" autohide="3">
+              <video slot="media" controls playsinline preload="none" aria-label="رسم متحرك صامت لأطوار القمر" src="assets/video/moon.mp4"></video>
+              <media-control-bar noautohide>
+                <media-play-button aria-label="تشغيل أو إيقاف"></media-play-button>
+                <media-time-display showduration></media-time-display>
+                <media-time-range aria-label="موضع التشغيل"></media-time-range>
+                <media-playback-rate-button rates="0.75 1 1.25 1.5 2" aria-label="سرعة التشغيل"></media-playback-rate-button>
+                <media-fullscreen-button aria-label="ملء الشاشة"></media-fullscreen-button>
+              </media-control-bar>
+            </media-controller>
     <p>رسم توضيحي معاصر بمقاييس تقريبية</p>
     <details><summary>اقرأ شرح الفيديو</summary>
       تضيء الشمس نصف القمر ومع دورانه حول الأرض يتغير الجزء الذي نراه من هذا النصف فيبدو هلالا ثم بدرا ثم يتناقص حتى المحاق
@@ -476,7 +532,8 @@
               <p class="location">أبو الريحان البيروني     التفهيم</p>
               <h3>كيف يتغير وجه القمر</h3>
               <p class="film-intro">كيف جمع البيروني ليالي شهر كامل في رسم واحد<br>تتبع الخيط الأحمر بين الشمس والقمر<button class="film-link" data-moon aria-controls="moon-film" aria-expanded="false">شاهد حركة القمر <bdi>00:18</bdi></button></p>
-              <div class="actions"><button data-show="1" class="pill">كبر المخطوطة</button><button data-show="3" class="outline">حكاية النسخة</button></div>
+              <div class="actions"><button data-open="zoom-moon" class="pill">كبر المخطوطة</button><button data-show="3" class="outline">حكاية النسخة</button></div>
+              <button data-show="1" class="under">اكتشف تفاصيل الصفحة　←</button>
               
             </div>
             <div data-panel="1" hidden>
@@ -512,7 +569,8 @@
               <p class="location">ابن سينا     القانون في الطب</p>
               <h3>كيف نعرف عمر صفحة</h3>
               <p>لم يكتب الناسخ اسمه ولا تاريخ النسخ<br>فماذا تقول الزخرفة عن عمر هذا الكتاب</p>
-              <div class="actions"><button data-show="1" class="pill">كبر المخطوطة</button><button data-show="3" class="outline">حكاية النسخة</button></div>
+              <div class="actions"><button data-open="zoom-canon" class="pill">كبر المخطوطة</button><button data-show="3" class="outline">حكاية النسخة</button></div>
+              <button data-show="1" class="under">اكتشف تفاصيل الصفحة　←</button>
               
             </div>
             <div data-panel="1" hidden>
@@ -1123,13 +1181,24 @@
     </div>
   </dialog>
 
-  <dialog id="zoom-moon" aria-label="أبو الريحان البيروني     التفهيم" class="popup zoom-dialog">
+  <template id="manuscript-tools">
+    <div class="reader-tools" dir="rtl">
+      <div class="reader-credit"><strong aria-live="polite"></strong><a target="_blank" rel="noopener" class="under">مصدر النسخة</a></div>
+      <div class="reader-scale" dir="ltr">
+        <button type="button" aria-label="تصغير" data-scale="out">−</button>
+        <button type="button" aria-label="عرض الصفحة كاملة" data-scale="fit">100%</button>
+        <button type="button" aria-label="تكبير" data-scale="in">+</button>
+      </div>
+    </div>
+  </template>
+
+  <dialog id="zoom-moon" data-width="2192" data-height="1544" aria-label="أبو الريحان البيروني     التفهيم" class="popup zoom-dialog">
     <form method="dialog"><button aria-label="إغلاق">×</button>أبو الريحان البيروني     التفهيم</form>
     <div class="viewer" dir="ltr" tabindex="0"><img src="assets/images/moon.webp" alt="أبو الريحان البيروني     التفهيم" loading="lazy" draggable="false"></div>
     <label>التكبير <input type="range" min="100" max="450" step="10" value="150" dir="ltr"> <a href="https://commons.wikimedia.org/wiki/File:Lunar_phases_al-Biruni.jpg" target="_blank" rel="noopener" class="under">المصدر</a></label>
   </dialog>
 
-  <dialog id="zoom-canon" aria-label="ابن سينا     القانون في الطب" class="popup zoom-dialog">
+  <dialog id="zoom-canon" data-width="750" data-height="1169" aria-label="ابن سينا     القانون في الطب" class="popup zoom-dialog">
     <form method="dialog"><button aria-label="إغلاق">×</button>ابن سينا     القانون في الطب</form>
     <div class="viewer" dir="ltr" tabindex="0"><img src="assets/images/canon.webp" alt="ابن سينا     القانون في الطب" loading="lazy" draggable="false"></div>
     <label>التكبير <input type="range" min="100" max="450" step="10" value="150" dir="ltr"> <a href="https://www.nlm.nih.gov/hmd/arabic/E8.html" target="_blank" rel="noopener" class="under">المصدر</a></label>

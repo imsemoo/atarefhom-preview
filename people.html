@@ -6,9 +6,11 @@
   <title>فهرس الأعلام | أتعرفهم</title>
   <meta name="description" content="اكتشف حكايات أعلام المسلمين من خلال صورهم ومدنهم ومخطوطاتهم وشواهد من حياتهم">
   <meta name="theme-color" content="#fbf2e5">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="vendor/photoswipe/dist/photoswipe.css">
+  <link rel="stylesheet" href="css/style.css?v=12">
+  <script defer src="vendor/photoswipe/dist/umd/photoswipe.umd.min.js"></script>
   <link rel="stylesheet" href="css/people.css?v=2">
-  <script defer src="js/main.js?v=8"></script>
+  <script defer src="js/main.js?v=9"></script>
   <script defer src="js/people.js?v=1"></script>
 </head>
 <body id="top" class="people-page">
@@ -395,13 +397,24 @@
     </div>
   </dialog>
 
-  <dialog id="zoom-moon" aria-label="أبو الريحان البيروني     التفهيم" class="popup zoom-dialog">
+  <template id="manuscript-tools">
+    <div class="reader-tools" dir="rtl">
+      <div class="reader-credit"><strong aria-live="polite"></strong><a target="_blank" rel="noopener" class="under">مصدر النسخة</a></div>
+      <div class="reader-scale" dir="ltr">
+        <button type="button" aria-label="تصغير" data-scale="out">−</button>
+        <button type="button" aria-label="عرض الصفحة كاملة" data-scale="fit">100%</button>
+        <button type="button" aria-label="تكبير" data-scale="in">+</button>
+      </div>
+    </div>
+  </template>
+
+  <dialog id="zoom-moon" data-width="2192" data-height="1544" aria-label="أبو الريحان البيروني     التفهيم" class="popup zoom-dialog">
     <form method="dialog"><button aria-label="إغلاق">×</button>أبو الريحان البيروني     التفهيم</form>
     <div class="viewer" dir="ltr" tabindex="0"><img src="assets/images/moon.webp" alt="أبو الريحان البيروني     التفهيم" loading="lazy" draggable="false"></div>
     <label>التكبير <input type="range" min="100" max="450" step="10" value="150" dir="ltr"> <a href="https://commons.wikimedia.org/wiki/File:Lunar_phases_al-Biruni.jpg" target="_blank" rel="noopener" class="under">المصدر</a></label>
   </dialog>
 
-  <dialog id="zoom-canon" aria-label="ابن سينا     القانون في الطب" class="popup zoom-dialog">
+  <dialog id="zoom-canon" data-width="750" data-height="1169" aria-label="ابن سينا     القانون في الطب" class="popup zoom-dialog">
     <form method="dialog"><button aria-label="إغلاق">×</button>ابن سينا     القانون في الطب</form>
     <div class="viewer" dir="ltr" tabindex="0"><img src="assets/images/canon.webp" alt="ابن سينا     القانون في الطب" loading="lazy" draggable="false"></div>
     <label>التكبير <input type="range" min="100" max="450" step="10" value="150" dir="ltr"> <a href="https://www.nlm.nih.gov/hmd/arabic/E8.html" target="_blank" rel="noopener" class="under">المصدر</a></label>
