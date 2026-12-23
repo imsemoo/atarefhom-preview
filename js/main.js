@@ -223,7 +223,7 @@ function playInline(video) {
   video.play().catch(() => video.focus({preventScroll:true}));
 }
 
-moonToggle.addEventListener('click', () => {
+moonToggle?.addEventListener('click', () => {
   if (!moon.hidden) return closeMoon();
   moon.previousElementSibling.hidden = true;
   moon.hidden = false;
@@ -232,7 +232,7 @@ moonToggle.addEventListener('click', () => {
   if (phone.matches) moon.scrollIntoView({block:'center'});
 });
 
-document.querySelector('.cinema').addEventListener('click', event => {
+document.querySelector('.cinema')?.addEventListener('click', event => {
   const button = event.target.closest('[data-select],[data-play]');
   if (!button) return;
   const film = button.dataset.select ? document.getElementById(button.dataset.select) : button.closest('.film');
@@ -324,3 +324,11 @@ document.querySelectorAll('.viewer').forEach(viewer => {
     }
   });
 });
+
+// Keep the selected museum search result when returning from the directory.
+const resultIndex = new URLSearchParams(location.search).get('item');
+const destination = document.getElementById(location.hash.slice(1));
+if (resultIndex && destination?.matches('[data-switch]') &&
+    childrenOf(destination, '[data-panel]').some(panel => panel.dataset.panel === resultIndex)) {
+  showPanel(destination, Number(resultIndex));
+}

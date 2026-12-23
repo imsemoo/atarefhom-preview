@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>فهرس الأعلام | أتعرفهم</title>
+  <meta name="description" content="اكتشف حكايات أعلام المسلمين من خلال صورهم ومدنهم ومخطوطاتهم وشواهد من حياتهم">
+  <meta name="theme-color" content="#fbf2e5">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/people.css?v=1">
+  <script defer src="js/main.js?v=8"></script>
+  <script defer src="js/people.js?v=1"></script>
+</head>
+<body id="top" class="people-page">
+  <a class="skip-link" href="#main">تخط إلى المحتوى</a>
+  <header class="site-header">
+    <nav class="main-nav wrap" aria-label="التنقل الرئيسي">
+      <a href="index.html" class="brand"><img src="assets/images/logo.webp" alt="أتعرفهم" fetchpriority="high"></a>
+      <button data-open="explore" class="menu-toggle"><i></i>استكشف<span>المتحف</span></button>
+      <a href="people.html" aria-current="page">فهرس الأعلام</a>
+      <a href="#preview-note">مكتبة المخطوطات</a>
+      <a href="#preview-note">المعارض</a>
+      <button type="button" data-open="search" class="search-toggle">بحث المتحف</button>
+      <a href="index.html" class="directory-back">→　رجوع</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="directory-hero">
+      <div class="wrap directory-intro">
+        <div class="directory-copy">
+          <h1>فهرس الأعلام</h1>
+          <p>ابحث عمن تعرف أو ابدأ بسؤال من الحكايات</p>
+          <form role="search" class="directory-search">
+            <input type="search" name="q" aria-label="ابحث بالاسم أو المكان أو موضوع الحكاية" placeholder="ابحث بالاسم أو المكان أو موضوع الحكاية">
+            <button>بحث</button>
+          </form>
+          <div class="directory-actions">
+            <button data-surprise>اختر لي حكاية　←</button>
+            <button data-open="filters">تصفية الأعلام</button>
+          </div>
+        </div>
+        <div class="photo-stack">
+          <button data-open="story-abed"><img src="assets/images/directory/abed.png" alt="">فضل حسن عابد</button>
+          <button data-open="story-omar"><img src="assets/images/directory/omar.png" alt="">عمر المختار</button>
+          <button data-open="story-sindi"><img src="assets/images/directory/sindi.png" alt="">حياة سندي</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap directory" id="results" aria-labelledby="results-heading">
+      <header>
+        <h2 id="results-heading" tabindex="-1">كل السير</h2>
+        <button data-open="filters">البحث الموسع<span> في موضوعات السير</span>　←</button>
+        <output aria-live="polite">12 شخصية</output>
+      </header>
+      <div class="criteria" hidden><span></span><button data-clear>مسح الاختيارات</button></div>
+      <p class="no-matches" hidden>لم نجد سيرة بهذه المواصفات جرب كلمة أخرى أو وسع اختياراتك</p>
+      <button class="biography" data-open="story-sindi" data-field="العلوم" data-place="السعودية" data-era="من منتصف العشرين إلى اليوم" data-topics="مكة جدة تشخيص اختبارات مختبر ورق">
+        <img class="biography-photo" src="assets/images/thumb-sindi.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>حياة سندي</strong><small>العلوم　 السعودية</small></span>
+        <span class="biography-question">كيف ينتقل المختبر إلى ورقة صغيرة<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-5.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="zoom-moon" data-field="الفلك" data-place="غزنة" data-era="القرن الحادي عشر" data-topics="التفهيم القمر النجوم الكواكب">
+        <img class="biography-photo" src="assets/images/moon.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>أبو الريحان البيروني</strong><small>الفلك　 غزنة</small></span>
+        <span class="biography-question">لمن كتب خمسمئة وثلاثين سؤالا<small>افحص المخطوطة　←</small></span>
+        <img class="biography-object" src="assets/images/moon.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-abed" data-field="الإغاثة" data-place="بنغلاديش" data-era="من منتصف العشرين إلى اليوم" data-topics="براك الصحة بنجلاديش">
+        <img class="biography-photo" src="assets/images/thumb-abed.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>فضل حسن عابد</strong><small>الإغاثة　 بنغلاديش</small></span>
+        <span class="biography-question">كيف وصلت دروس الرعاية إلى ملايين البيوت<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-0.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-badis" data-field="التعليم" data-place="الجزائر" data-era="القرن التاسع عشر ومطلع العشرين" data-topics="قسنطينة مدارس ابن باديس">
+        <img class="biography-photo" src="assets/images/thumb-badis.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>عبد الحميد بن باديس</strong><small>التعليم　 الجزائر</small></span>
+        <span class="biography-question">كيف وصل درس مجاني إلى بنات قسنطينة<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-7.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-malala" data-field="التعليم" data-place="باكستان" data-era="من منتصف العشرين إلى اليوم" data-topics="وادي سوات مدارس فيضان">
+        <img class="biography-photo" src="assets/images/thumb-malala.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>ملالا يوسفزاي</strong><small>التعليم　 باكستان</small></span>
+        <span class="biography-question">كيف تعود فتاة إلى مدرسة غمرها الماء<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-1.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-edhi" data-field="الإغاثة" data-place="باكستان" data-era="من منتصف العشرين إلى اليوم" data-topics="كراتشي إسعاف ايدهي">
+        <img class="biography-photo" src="assets/images/thumb-edhi.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>عبد الستار إيدهي</strong><small>الإغاثة　 باكستان</small></span>
+        <span class="biography-question">ماذا فعل بمال بقي من تبرعات المرضى<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-4.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-ghoneim" data-field="الطب" data-place="مصر" data-era="من منتصف العشرين إلى اليوم" data-topics="المنصورة الكلى زراعة">
+        <img class="biography-photo" src="assets/images/thumb-ghoneim.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>محمد غنيم</strong><small>الطب　 مصر</small></span>
+        <span class="biography-question">ماذا حدث في قسم أربعة بالمنصورة<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-6.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-karman" data-field="التعليم" data-place="اليمن" data-era="من منتصف العشرين إلى اليوم" data-topics="شبوة مدارس">
+        <img class="biography-photo" src="assets/images/thumb-karman.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>توكل كرمان</strong><small>التعليم　 اليمن</small></span>
+        <span class="biography-question">من أعاد بناء الفصول في شبوة<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-3.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-omar" data-field="القيادة" data-place="ليبيا" data-era="القرن التاسع عشر ومطلع العشرين" data-topics="برقة مقاومة">
+        <img class="biography-photo" src="assets/images/thumb-omar.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>عمر المختار</strong><small>القيادة　 ليبيا</small></span>
+        <span class="biography-question">ماذا كان يعلم قبل أن يقود المقاومة<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-2.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-yunus" data-field="الاقتصاد" data-place="بنغلاديش" data-era="من منتصف العشرين إلى اليوم" data-topics="جوبرا قروض الفقراء بنجلاديش">
+        <img class="biography-photo" src="assets/images/thumb-yunus.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>محمد يونس</strong><small>الاقتصاد　 بنغلاديش</small></span>
+        <span class="biography-question">ماذا كان يمكن أن يتغير بسبعة وعشرين دولارا<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-9.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="zoom-canon" data-field="الطب" data-place="همذان" data-era="القرن الحادي عشر" data-topics="القانون بخارى كتب">
+        <img class="biography-photo" src="assets/images/canon.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>ابن سينا</strong><small>الطب　 همذان</small></span>
+        <span class="biography-question">كيف وجد طالب شاب طريقه إلى مكتبة الأمير<small>افحص المخطوطة　←</small></span>
+        <img class="biography-object" src="assets/images/canon.webp" alt="" loading="lazy">
+      </button>
+      <button class="biography" data-open="story-abduh" data-field="التعليم" data-place="مصر" data-era="القرن التاسع عشر ومطلع العشرين" data-topics="القاهرة الأزهر مدارس">
+        <img class="biography-photo" src="assets/images/thumb-abduh.webp" alt="" loading="lazy">
+        <span class="biography-name"><strong>محمد عبده</strong><small>التعليم　 مصر</small></span>
+        <span class="biography-question">كيف فتحت المدارس أبوابها لمن لا يملك المصروفات<small>افتح السيرة　←</small></span>
+        <img class="biography-object" src="assets/images/directory/object-8.webp" alt="" loading="lazy">
+      </button>
+      <div class="directory-end"><small>صور أرشيفية ومخطوطات ورسوم رمزية بالذكاء الاصطناعي</small><button data-surprise>اختر لي حكاية　←</button><a href="#top">للأعلى　↑</a></div>
+    </section>
+  </main>
+
+  <dialog id="filters" aria-labelledby="filter-heading">
+    <form method="dialog">
+      <header><div class="wrap"><div><h2 id="filter-heading">تصفية الأعلام</h2><output aria-live="polite"></output></div><button type="reset">مسح الاختيارات</button></div></header>
+      <div class="wrap">
+        <div class="filter-group" role="group" aria-label="المجال">
+          <h3>المجال</h3>
+          <div>
+            <label><input type="radio" name="field" value="" checked>كل المجالات</label>
+            <label><input type="radio" name="field" value="التعليم">التعليم</label>
+            <label><input type="radio" name="field" value="الطب">الطب</label>
+            <label><input type="radio" name="field" value="الإغاثة">الإغاثة</label>
+            <label><input type="radio" name="field" value="العلوم">العلوم</label>
+            <label><input type="radio" name="field" value="الفلك">الفلك</label>
+            <label><input type="radio" name="field" value="الاقتصاد">الاقتصاد</label>
+            <label><input type="radio" name="field" value="القيادة">القيادة</label>
+          </div>
+        </div>
+        <div class="filter-group" role="group" aria-label="المكان">
+          <h3>المكان</h3>
+          <div>
+            <label><input type="radio" name="place" value="" checked>كل الأماكن</label>
+            <label><input type="radio" name="place" value="مصر">مصر</label>
+            <label><input type="radio" name="place" value="الجزائر">الجزائر</label>
+            <label><input type="radio" name="place" value="ليبيا">ليبيا</label>
+            <label><input type="radio" name="place" value="السعودية">السعودية</label>
+            <label><input type="radio" name="place" value="اليمن">اليمن</label>
+            <label><input type="radio" name="place" value="باكستان">باكستان</label>
+            <label><input type="radio" name="place" value="بنغلاديش">بنغلاديش</label>
+            <label><input type="radio" name="place" value="غزنة">غزنة</label>
+            <label><input type="radio" name="place" value="همذان">همذان</label>
+          </div>
+        </div>
+        <div class="filter-group" role="group" aria-label="زمن النشاط">
+          <h3>زمن النشاط</h3>
+          <div>
+            <label><input type="radio" name="era" value="" checked>كل العصور</label>
+            <label><input type="radio" name="era" value="القرن الحادي عشر">القرن الحادي عشر</label>
+            <label><input type="radio" name="era" value="القرن التاسع عشر ومطلع العشرين">القرن التاسع عشر ومطلع العشرين</label>
+            <label><input type="radio" name="era" value="من منتصف العشرين إلى اليوم">من منتصف العشرين إلى اليوم</label>
+          </div>
+        </div>
+        <div class="filter-actions"><button value="apply">اعرض النتائج　←</button><button value="cancel">إلغاء</button></div>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <section class="museum-mail">
+        <img src="assets/images/letter.webp" alt="" loading="lazy">
+        <div><b>بريد المتحف</b><h2>من تقترح أن نضيف</h2>
+          <p>شاركنا اسما أو مصدرا أو ساعدنا على تصحيح معلومة</p>
+          <a href="#preview-note" class="pill">تواصل معنا　←</a>
+        </div>
+      </section>
+      <nav aria-label="خريطة المتحف">
+        <div><h3>الناس والمكان</h3><a href="people.html">فهرس الأعلام</a><a href="#preview-note">حكايات المدن</a><a href="#preview-note">محطات في الزمن</a></div>
+        <div><h3>الكتب والشواهد</h3><a href="#preview-note">مكتبة المخطوطات</a><a href="#preview-note">المعارض</a><a href="#preview-note">غرفة الأدلة</a></div>
+        <div><h3>تجارب تفاعلية</h3><a href="#preview-note">شبكة المعرفة</a><a href="#preview-note">من عاصر من</a><a href="#preview-note">اختبر معرفتك</a></div>
+        <div><h3>عن أتعرفهم</h3><a href="#preview-note">عن المتحف</a><button type="button" data-open="search">بحث المتحف</button><a href="index.html">الرئيسية</a></div>
+      </nav>
+      <div class="footer-bottom"><strong>أتعرفهم</strong><span>متحف رقمي لأعلام المسلمين</span><button type="button" data-open="rights">حقوق الصور</button><button type="button" data-open="explore">استكشف المتحف</button><a href="#top">أعلى الصفحة　↑</a></div>
+    </div>
+  </footer>
+
+  <dialog id="explore" aria-label="استكشف المتحف" class="popup ">
+    <form method="dialog"><button aria-label="إغلاق">×</button>استكشف المتحف</form>
+    <nav><a href="index.html#faces">وجوه وحكايات</a>
+      <a href="index.html#fields">استكشف حسب المجال</a>
+      <a href="index.html#exhibition">معرض التعليم</a>
+      <a href="index.html#cities">حكايات المدن</a>
+      <a href="index.html#books">معرض المخطوطات</a>
+      <a href="index.html#cinema">سينما المتحف</a>
+      <a href="index.html#timeline">محطات في الزمن</a>
+      <a href="index.html#quiz">اختبر معرفتك</a>
+      <a href="index.html#evidence">غرفة الأدلة</a></nav>
+    <h3>دليل المتحف</h3><nav><a href="people.html">فهرس الأعلام</a>
+      <a href="#preview-note">حكايات المدن</a>
+      <a href="#preview-note">محطات في الزمن</a>
+      <a href="#preview-note">مكتبة المخطوطات</a>
+      <a href="#preview-note">المعارض</a>
+      <a href="#preview-note">غرفة الأدلة</a>
+      <a href="#preview-note">شبكة المعرفة</a>
+      <a href="#preview-note">من عاصر من</a>
+      <a href="#preview-note">اختبر معرفتك</a>
+      <a href="#preview-note">تواصل معنا</a>
+      <a href="#preview-note">عن المتحف</a></nav>
+  </dialog>
+
+  <dialog id="search" aria-label="بحث المتحف" class="popup ">
+    <form method="dialog"><button aria-label="إغلاق">×</button>بحث المتحف</form>
+    <input type="search" autofocus aria-label="بحث المتحف" placeholder="ابحث عن شخصية أو كتاب أو مدينة أو حكاية">
+    <p role="status"></p>
+    <nav>
+      <button type="button" data-open="story-malala"><img src="assets/images/thumb-malala.webp" alt="" loading="lazy">ملالا يوسفزاي<small>باكستان     التعليم</small></button>
+      <button type="button" data-open="story-omar"><img src="assets/images/thumb-omar.webp" alt="" loading="lazy">عمر المختار<small>ليبيا     القيادة</small></button>
+      <button type="button" data-open="story-ghoneim"><img src="assets/images/thumb-ghoneim.webp" alt="" loading="lazy">محمد غنيم<small>مصر     الطب</small></button>
+      <button type="button" data-open="story-abed"><img src="assets/images/thumb-abed.webp" alt="" loading="lazy">فضل حسن عابد<small>بنغلاديش     الإغاثة</small></button>
+      <button type="button" data-open="story-karman"><img src="assets/images/thumb-karman.webp" alt="" loading="lazy">توكل كرمان<small>اليمن     التعليم</small></button>
+      <button type="button" data-open="story-yunus"><img src="assets/images/thumb-yunus.webp" alt="" loading="lazy">محمد يونس<small>بنغلاديش     الاقتصاد</small></button>
+      <button type="button" data-open="story-sindi"><img src="assets/images/thumb-sindi.webp" alt="" loading="lazy">حياة سندي<small>السعودية     العلوم</small></button>
+      <button type="button" data-open="story-abduh"><img src="assets/images/thumb-abduh.webp" alt="" loading="lazy">محمد عبده<small>مصر     التعليم</small></button>
+      <button type="button" data-open="story-edhi"><img src="assets/images/thumb-edhi.webp" alt="" loading="lazy">عبد الستار إيدهي<small>باكستان     الإغاثة</small></button>
+      <button type="button" data-open="story-badis"><img src="assets/images/thumb-badis.webp" alt="" loading="lazy">عبد الحميد بن باديس<small>الجزائر     التعليم</small></button>
+      <a href="index.html?item=0#cities">المنصورة</a>
+      <a href="index.html?item=1#cities">كراتشي</a>
+      <a href="index.html?item=2#cities">قسنطينة</a>
+      <a href="index.html?item=0#books">أبو الريحان البيروني     التفهيم</a>
+      <a href="index.html?item=1#books">ابن سينا     القانون في الطب</a>
+      <a href="index.html?item=0#fields">الطب</a>
+      <a href="index.html?item=1#fields">التعليم</a>
+      <a href="index.html?item=2#fields">الإغاثة</a>
+      <a href="index.html?item=3#fields">العلوم</a>
+      <a href="index.html?item=4#fields">القيادة</a>
+      <a href="index.html?item=5#fields">الاقتصاد</a>
+      <a href="index.html#faces">وجوه وحكايات</a>
+      <a href="index.html#fields">استكشف حسب المجال</a>
+      <a href="index.html#exhibition">معرض التعليم</a>
+      <a href="index.html#cities">حكايات المدن</a>
+      <a href="index.html#books">معرض المخطوطات</a>
+      <a href="index.html#timeline">محطات في الزمن</a>
+      <a href="index.html#quiz">اختبر معرفتك</a>
+      <a href="index.html#evidence">غرفة الأدلة</a>
+    </nav>
+  </dialog>
+
+  <dialog id="rights" aria-label="حقوق صور البطاقات" class="popup ">
+    <form method="dialog"><button aria-label="إغلاق">×</button>حقوق صور البطاقات</form>
+    <p>نعرض أجزاء من الصور بالأبيض والأسود وتبقى لكل صورة شروط ترخيصها الأصلية</p>
+    <p>عبد الحميد بن باديس <bdi dir="ltr">Wikimedia Commons  ·  PD Algeria</bdi></p>
+    <p>عبد الستار إيدهي <bdi dir="ltr">Hussain  ·  CC BY-SA 3.0</bdi></p>
+    <p>حياة سندي <bdi dir="ltr">PopTech  ·  CC BY-SA 2.0</bdi></p>
+  </dialog>
+
+  <dialog id="story-malala" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-malala.webp" alt="ملالا يوسفزاي" loading="lazy">
+      <div>
+        <p class="location">باكستان     التعليم</p>
+        <h2>ملالا يوسفزاي</h2>
+        <p>حين غمرت المياه المدارس<br>كيف تعود الفتيات إلى الدراسة</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-omar" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-omar.webp" alt="عمر المختار" loading="lazy">
+      <div>
+        <p class="location">ليبيا     القيادة</p>
+        <h2>عمر المختار</h2>
+        <p>كيف انتقل معلم في ليبيا<br>من حلقة الدرس إلى قيادة المقاومة</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-ghoneim" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-ghoneim.webp" alt="محمد غنيم" loading="lazy">
+      <div>
+        <p class="location">مصر     الطب</p>
+        <h2>محمد غنيم</h2>
+        <p>ماذا حدث في السنوات السبع<br>بين الجراحة وافتتاح مركز الكلى</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-abed" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-abed.webp" alt="فضل حسن عابد" loading="lazy">
+      <div>
+        <p class="location">بنغلاديش     الإغاثة</p>
+        <h2>فضل حسن عابد</h2>
+        <p>كيف تبدأ من جديد<br>حين تعود من الحرب بلا بيت</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-karman" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-karman.webp" alt="توكل كرمان" loading="lazy">
+      <div>
+        <p class="location">اليمن     التعليم</p>
+        <h2>توكل كرمان</h2>
+        <p>ماذا تغير في سبع مدارس<br>في محافظة شبوة</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-yunus" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-yunus.webp" alt="محمد يونس" loading="lazy">
+      <div>
+        <p class="location">بنغلاديش     الاقتصاد</p>
+        <h2>محمد يونس</h2>
+        <p>كيف تحولت تجربة في قرية صغيرة<br>إلى بنك بعد سبع سنوات</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-sindi" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-sindi.webp" alt="حياة سندي" loading="lazy">
+      <div>
+        <p class="location">السعودية     العلوم</p>
+        <h2>حياة سندي</h2>
+        <p>ما الذي احتاجه أربعة مبتكرين<br>لتخرج أفكارهم من المختبر</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-abduh" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-abduh.webp" alt="محمد عبده" loading="lazy">
+      <div>
+        <p class="location">مصر     التعليم</p>
+        <h2>محمد عبده</h2>
+        <p>من يدفع مصروفات المدرسة<br>حين تعجز أسرة عن دفعها</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-edhi" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-edhi.webp" alt="عبد الستار إيدهي" loading="lazy">
+      <div>
+        <p class="location">باكستان     الإغاثة</p>
+        <h2>عبد الستار إيدهي</h2>
+        <p>كيف تحولت سيارة في كراتشي<br>إلى شبكة من المتطوعين</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="story-badis" aria-label="وجوه وحكايات" class="popup story-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>وجوه وحكايات</form>
+    <div class="story-layout">
+      <img src="assets/images/portrait-badis.webp" alt="عبد الحميد بن باديس" loading="lazy">
+      <div>
+        <p class="location">الجزائر     التعليم</p>
+        <h2>عبد الحميد بن باديس</h2>
+        <p>من كان يدفع أجرة الدرس<br>في مدرسة قسنطينة</p>
+        <a href="#preview-note" class="pill">اقرأ الحكاية كاملة　←</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="zoom-moon" aria-label="أبو الريحان البيروني     التفهيم" class="popup zoom-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>أبو الريحان البيروني     التفهيم</form>
+    <div class="viewer" dir="ltr" tabindex="0"><img src="assets/images/moon.webp" alt="أبو الريحان البيروني     التفهيم" loading="lazy" draggable="false"></div>
+    <label>التكبير <input type="range" min="100" max="450" step="10" value="150" dir="ltr"> <a href="https://commons.wikimedia.org/wiki/File:Lunar_phases_al-Biruni.jpg" target="_blank" rel="noopener" class="under">المصدر</a></label>
+  </dialog>
+
+  <dialog id="zoom-canon" aria-label="ابن سينا     القانون في الطب" class="popup zoom-dialog">
+    <form method="dialog"><button aria-label="إغلاق">×</button>ابن سينا     القانون في الطب</form>
+    <div class="viewer" dir="ltr" tabindex="0"><img src="assets/images/canon.webp" alt="ابن سينا     القانون في الطب" loading="lazy" draggable="false"></div>
+    <label>التكبير <input type="range" min="100" max="450" step="10" value="150" dir="ltr"> <a href="https://www.nlm.nih.gov/hmd/arabic/E8.html" target="_blank" rel="noopener" class="under">المصدر</a></label>
+  </dialog>
+
+
+
+
+
+<dialog class="popup" id="preview-note"><form method="dialog"><button aria-label="إغلاق">×</button>معاينة المتحف</form>الصفحات الداخلية قيد التطوير</dialog><script>document.querySelectorAll('a[href="#preview-note"]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); document.getElementById('preview-note').showModal() }))</script></body>
+</html>
