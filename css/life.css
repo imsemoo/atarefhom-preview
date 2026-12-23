@@ -1,0 +1,67 @@
+.life-header, .life-links, .reading-bar .wrap, .life-next .wrap {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-weight: 600;
+}
+.life-header { min-height: 5.625rem; border-bottom: 1px solid var(--line) }
+.life-header .brand { margin-inline-end: auto }
+.life-intro { display:grid; grid-template-columns: 1fr 46%; align-items:center; gap:5%; padding-block:3rem }
+.life-intro h1 { font-size:clamp(2rem,4.25vw,4.25rem); line-height:1.45; margin-block:.4em .15em }
+.life-label, .source-link, .reading-body details a { color:var(--rust); font-size:1.125rem; font-weight:600 }
+.life-years { font:1.15rem Readex; color:var(--muted); margin-bottom:1.6rem }
+.life-intro p + p:not(.life-years) { margin-top:.6em }
+.life-links { margin-top:2rem }
+.life-links .pill { background:var(--rust); color:var(--paper); padding:.85em 1.7em }
+.life-intro img { max-height:33rem; object-fit:contain }
+.reading-bar { position:sticky; top:0; background:var(--paper); z-index:2; border-block:1px solid var(--line) }
+.reading-bar .wrap { min-height:4.5rem; font-size:1.125rem }
+.reading-bar a, .reading-bar button, .life-header a { padding-block:.75em }
+.reading-bar button { margin-inline-start:auto }
+.reading-bar [aria-current], .reading-bar button[aria-pressed=true], .reading-bar a:hover { color:var(--rust); text-decoration:underline; text-underline-offset:.45em }
+.reading-bar progress { position:absolute; bottom:-1px; width:100%; height:3px; appearance:none; border:0; background:transparent; accent-color:var(--rust) }
+.reading-bar progress::-webkit-progress-bar { background:transparent }
+.reading-bar progress::-webkit-progress-value { background:var(--rust) }
+.reading-bar progress::-moz-progress-bar { background:var(--rust) }
+:where(section,figure,a)[id] { scroll-margin-top:5.5rem }
+.reading-body { width:min(44rem,100% - 40px); margin:auto; font-size:max(20px,1.42rem); line-height:2.05 }
+.reading-body.large-type { font-size:max(24px,1.75rem) }
+.reading-body section { padding-block:3rem; border-bottom:1px solid var(--line) }
+.reading-body h2, #sources h2, .life-next h2 { font-size:clamp(1.7rem,3vw,2.5rem); line-height:1.55; margin-block:.4em .6em }
+.reading-body p + p, .reading-body details, .reading-body a + p { margin-top:1em }
+.reading-body p + .life-label { margin-top:3em }
+.reading-body details { border-inline-start:3px solid var(--gold); padding:.5em 1em }
+.reading-body summary { cursor:pointer; font-weight:600; font-size:.9em }
+.reading-body details p { margin-top:.75em }
+.reading-body a { text-decoration:underline; text-underline-offset:.25em }
+.reading-body figure { margin-block:2rem }
+.city-print img { filter:grayscale(1); max-height:28rem }
+figcaption { margin-top:.7rem; color:var(--muted); font-size:15px }
+.reading-body blockquote { font-weight:700; font-size:1.55em; line-height:1.65; margin-block:1em .35em; color:var(--rust) }
+#film video { display:block; width:100%; background:var(--green) }
+#sources { max-width:60rem; padding-block:3.5rem }
+#sources p { color:var(--muted); margin-bottom:1.5rem }
+#sources a { display:flex; justify-content:space-between; gap:1rem; padding-block:1rem; border-top:1px solid var(--line) }
+#sources a::after { content:"↗"; color:var(--rust) }
+#sources a:hover, #sources a:target { color:var(--rust); text-decoration:underline }
+.life-next { background:var(--green); color:var(--paper); padding-block:3rem }
+.life-next img { width:9rem; aspect-ratio:.8; border-radius:6rem 6rem 0 0; filter:grayscale(1) }
+.life-next a { color:var(--gold) }
+.life-next .wrap > a { margin-inline-start:auto }
+@media (max-width:760px) {
+  body { font-size:17px }
+  .life-header, .reading-bar .wrap { font-size:15px; gap:1rem }
+  .life-header .brand { width:90px }
+  .life-intro { display:flex; flex-direction:column-reverse; padding-block:1rem 2rem; gap:1.5rem }
+  .life-intro figure { width:min(85%,320px) }
+  .life-intro h1 { font-size:clamp(26px,8vw,38px) }
+  .life-links { gap:1.35rem; font-size:16px }
+  .reading-body { font-size:19px; line-height:1.95 }
+  .reading-body.large-type { font-size:22px }
+  .reading-body.large-type h2 { font-size:30px }
+  .reading-body section { padding-block:2rem }
+  .life-next .wrap { flex-wrap:wrap; gap:1rem }
+  .life-next img { width:74px }
+  .life-next .wrap div { flex:1; min-inline-size:60% }
+  .life-next h2 { font-size:21px }
+}
